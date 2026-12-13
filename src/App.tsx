@@ -1,0 +1,488 @@
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import landingArtwork from '../media/landing_page/landing_page.png'
+import backOfLetterArtwork from '../media/letter/back_of_letter.png'
+import frontOfLetterArtwork from '../media/letter/front_of_letter.png'
+import openedLetterArtwork from '../media/letter/opened_letter.png'
+import navigationArtwork from '../media/navigation_bar/navigation_bar_clean.png'
+import fullyScrolledArtwork from '../media/background/fully_scrolled.png'
+import scrollArtwork from '../media/background/scroll.png'
+import scrollStart1Artwork from '../media/background/scroll_start_1.png'
+import scrollStart2Artwork from '../media/background/scroll_start_2.png'
+import scrollStart3Artwork from '../media/background/scroll_start_3.png'
+import { backOffice, frontOffice, type Department } from './departmentData'
+import { getDepartmentPositions, getPosition, type Position } from './positionData'
+
+const departments = [...frontOffice, ...backOffice]
+
+type Route =
+  | { page: 'landing' }
+  | { page: 'departments' }
+  | { page: 'meet-lb' }
+  | { page: 'department'; departmentId: string }
+  | { page: 'function'; departmentId: string; positionId: string }
+  | { page: 'not-found' }
+
+type CourtNavDestination = 'meet-lb' | 'roles' | 'home'
+
+function readRoute(): Route {
+  const path = window.location.hash.slice(1) || '/'
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent)
+
+  if (parts.length === 0) return { page: 'landing' }
+  if (parts.length === 1 && parts[0] === 'departments') return { page: 'departments' }
+  if (parts.length === 1 && parts[0] === 'meet-lb') return { page: 'meet-lb' }
+  if (parts.length === 2 && parts[0] === 'department' && departments.some((item) => item.id === parts[1])) {
+    return { page: 'department', departmentId: parts[1] }
+  }
+  if (parts.length === 3 && parts[0] === 'function' && getPosition(parts[1], parts[2])) {
+    return { page: 'function', departmentId: parts[1], positionId: parts[2] }
+  }
+  return { page: 'not-found' }
+}
+
+function useHashRoute(): { route: Route; scrollExiting: boolean } {
+  const [route, setRoute] = useState(readRoute)
+  const [scrollExiting, setScrollExiting] = useState(false)
+
+  useEffect(() => {
+    let displayedRoute = route
+    let exitTimer = 0
+    const updateRoute = () => {
+      const nextRoute = readRoute()
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        displayedRoute = nextRoute
+        setScrollExiting(false)
+        setRoute(nextRoute)
+        return
+      }
+
+      const hasScroll = displayedRoute.page === 'department' || displayedRoute.page === 'function'
+      if (hasScroll) {
+        window.clearTimeout(exitTimer)
+        setScrollExiting(true)
+        exitTimer = window.setTimeout(() => {
+          displayedRoute = nextRoute
+          setRoute(nextRoute)
+          setScrollExiting(false)
+        }, 2200)
+        return
+      }
+
+      displayedRoute = nextRoute
+      setRoute(nextRoute)
+    }
+    window.addEventListener('hashchange', updateRoute)
+    return () => {
+      window.clearTimeout(exitTimer)
+      window.removeEventListener('hashchange', updateRoute)
+    }
+  }, [route])
+
+  return { route, scrollExiting }
+}
+
+function navigate(path: string) {
+  window.location.hash = path
+}
+
+function CourtNavigation({ onNavigate }: { onNavigate: (destination: CourtNavDestination) => void }) {
+  return (
+    <nav className="court-navigation" aria-label="Court navigation">
+      <img src={navigationArtwork} alt="" aria-hidden="true" />
+      <button className="court-flag court-flag--meet" type="button" aria-label="Meet the LB 27.28" onClick={() => onNavigate('meet-lb')}><span aria-hidden="true" /></button>
+      <button className="court-flag court-flag--roles" type="button" aria-label="Roles" onClick={() => onNavigate('roles')}><span aria-hidden="true" /></button>
+      <button className="court-flag court-flag--home" type="button" aria-label="Home" onClick={() => onNavigate('home')}><span aria-hidden="true" /></button>
+    </nav>
+  )
+}
+
+type LandingLetterPhase = 'idle' | 'flipping' | 'gliding' | 'opened' | 'departing'
+
+function LandingPage({ onApply, onNavigate }: { onApply: () => void; onNavigate: (destination: CourtNavDestination) => void }) {
+  const [letterPhase, setLetterPhase] = useState<LandingLetterPhase>('idle')
+
+  useEffect(() => {
+    if (letterPhase !== 'opened') return
+    const timer = window.setTimeout(() => setLetterPhase('departing'), 3550)
+    return () => window.clearTimeout(timer)
+  }, [letterPhase])
+
+  useEffect(() => {
+    if (letterPhase !== 'departing') return
+    const timer = window.setTimeout(onApply, 1150)
+    return () => window.clearTimeout(timer)
+  }, [letterPhase, onApply])
+
+  const phaseClass = `landing--${letterPhase}`
+
+  return (
+    <main className={`landing ${phaseClass}${letterPhase !== 'idle' ? ' landing--letter-active' : ''}`} aria-label="Welcome">
+      <CourtNavigation onNavigate={onNavigate} />
+      <img
+        className="landing-artwork"
+        src={landingArtwork}
+        alt="An illustrated royal court gathering in Kandy"
+        fetchPriority="high"
+      />
+      <div
+        className={`landing-letter-flight${letterPhase === 'gliding' || letterPhase === 'opened' || letterPhase === 'departing' ? ' landing-letter-flight--centered' : ''}${letterPhase === 'departing' ? ' landing-letter-flight--departing' : ''}`}
+        onTransitionEnd={(event) => {
+          if (letterPhase === 'gliding' && event.propertyName === 'top') setLetterPhase('opened')
+        }}
+      >
+        <button
+          className="landing-letter-button"
+          type="button"
+          aria-label="Open the Apply for LB letter"
+          disabled={letterPhase !== 'idle'}
+          onClick={() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              onApply()
+              return
+            }
+            setLetterPhase('flipping')
+          }}
+        >
+          <span
+            className={`landing-letter-flip${letterPhase === 'flipping' ? ' landing-letter-flip--turning' : ''}${letterPhase === 'gliding' || letterPhase === 'opened' || letterPhase === 'departing' ? ' landing-letter-flip--front' : ''}`}
+            onAnimationEnd={(event) => {
+              if (letterPhase === 'flipping' && event.animationName === 'letter-flip-to-front') setLetterPhase('gliding')
+            }}
+          >
+            <img className="landing-letter-face landing-letter-face--back" src={backOfLetterArtwork} alt="" />
+            <img className="landing-letter-face landing-letter-face--front" src={frontOfLetterArtwork} alt="" />
+          </span>
+          <img className="landing-letter-opened" src={openedLetterArtwork} alt="" />
+        </button>
+      </div>
+    </main>
+  )
+}
+
+function SectionHeading({ children }: { children: ReactNode }) {
+  return (
+    <div className="section-heading">
+      <span className="heading-rule" aria-hidden="true" />
+      <h2>{children}</h2>
+      <span className="heading-rule" aria-hidden="true" />
+    </div>
+  )
+}
+
+function ScrollCanvas({ className = '', children, isExiting = false, layout = 'split', label }: {
+  className?: string
+  children?: ReactNode
+  isExiting?: boolean
+  layout?: 'split' | 'full'
+  label?: string
+}) {
+  const hasContent = Boolean(children)
+  const isSplit = hasContent && layout === 'split'
+  const [frame, setFrame] = useState(0)
+  const [isOpen, setIsOpen] = useState(false)
+  const [isRollingAway, setIsRollingAway] = useState(false)
+  const [framesReady, setFramesReady] = useState(false)
+  const frames = [fullyScrolledArtwork, scrollStart1Artwork, scrollStart2Artwork, scrollStart3Artwork, scrollArtwork]
+
+  useEffect(() => {
+    let cancelled = false
+    Promise.all(frames.map((source) => new Promise<void>((resolve) => {
+      const image = new Image()
+      image.onload = () => resolve()
+      image.onerror = () => resolve()
+      image.src = source
+      if (image.complete) resolve()
+    }))).then(() => {
+      if (!cancelled) setFramesReady(true)
+    })
+    return () => { cancelled = true }
+  }, [])
+
+  useEffect(() => {
+    if (!framesReady) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timers: number[] = []
+    if (isExiting) {
+      setIsOpen(false)
+      setIsRollingAway(false)
+      if (reducedMotion) {
+        setFrame(0)
+        setIsRollingAway(true)
+        return
+      }
+      ;[3, 2, 1, 0].forEach((frameIndex, index) => {
+        timers.push(window.setTimeout(() => setFrame(frameIndex), 220 + index * 120))
+      })
+      timers.push(window.setTimeout(() => setIsRollingAway(true), 700))
+    } else {
+      setFrame(reducedMotion ? 4 : 0)
+      setIsOpen(reducedMotion)
+      setIsRollingAway(false)
+      if (!reducedMotion) {
+        ;[1, 2, 3, 4].forEach((frameIndex, index) => {
+          timers.push(window.setTimeout(() => setFrame(frameIndex), (index + 1) * 170))
+        })
+        timers.push(window.setTimeout(() => setIsOpen(true), 680))
+      }
+    }
+    return () => timers.forEach(window.clearTimeout)
+  }, [framesReady, isExiting])
+
+  return (
+    <section className={`scroll-stage${isOpen ? ' scroll-stage--open' : ''}${isExiting ? ' scroll-stage--exiting' : ''}${isRollingAway ? ' scroll-stage--rolling-away' : ''} ${className}`} aria-label={label ?? (hasContent ? 'Department roles on parchment scroll' : 'Blank application scroll')}>
+      <img className="scroll-artwork" src={frames[frame]} alt="" aria-hidden="true" />
+      <div className={`scroll-content${isSplit ? ' scroll-content--split' : ''}${hasContent && layout === 'full' ? ' scroll-content--full' : ''}${isOpen ? ' scroll-content--visible' : ''}`} aria-hidden={!isOpen || !hasContent}>
+        {isSplit ? <>
+          <section className="scroll-lcvp-side" aria-label="LCVP profile placeholders">
+            <h2>Meet the LCVP</h2>
+            <div className="lcvp-photo-placeholder" aria-label="LCVP photo placeholder" />
+            <p className="lcvp-name-placeholder">LCVP name</p>
+            <p className="lcvp-quote-placeholder">LCVP quote</p>
+          </section>
+          <div className="scroll-role-side">{children}</div>
+        </> : hasContent ? children : null}
+      </div>
+    </section>
+  )
+}
+
+function DepartmentCard({ department, index, onSelect }: { department: Department; index: number; onSelect: () => void }) {
+  return (
+    <button
+      type="button"
+      className={`department-card department-card--${department.id}`}
+      aria-label={`${department.name} department`}
+      style={{ '--card-index': index, '--character-position': department.position } as CSSProperties}
+      onClick={onSelect}
+    >
+      <img src={department.image} alt="" className="card-character" loading="lazy" />
+      <div className="card-nameplate card-nameplate--capsule">
+        <span>{department.name}</span>
+      </div>
+      <div className="card-nameplate card-nameplate--title">
+        <span>{department.subtitle}</span>
+      </div>
+    </button>
+  )
+}
+
+function DepartmentSelection({ onSelectDepartment, onNavigate }: { onSelectDepartment: (department: Department) => void; onNavigate: (destination: CourtNavDestination) => void }) {
+  return (
+    <main className="selection screen-enter">
+      <CourtNavigation onNavigate={onNavigate} />
+      <header className="selection-intro">
+        <p className="eyebrow">AIESEC IN KANDY · 27.28</p>
+        <h1>Find your place in the court</h1>
+        <p className="intro-ornament" aria-hidden="true">✦</p>
+      </header>
+      <section className="department-section" aria-labelledby="front-office-heading">
+        <SectionHeading><span id="front-office-heading">Front Office</span></SectionHeading>
+        <div className="card-grid front-grid">
+          {frontOffice.map((department, index) => <DepartmentCard key={department.id} department={department} index={index} onSelect={() => onSelectDepartment(department)} />)}
+        </div>
+      </section>
+      <section className="department-section back-section" aria-labelledby="back-office-heading">
+        <SectionHeading><span id="back-office-heading">Back Office</span></SectionHeading>
+        <div className="card-grid back-grid">
+          {backOffice.map((department, index) => <DepartmentCard key={department.id} department={department} index={index} onSelect={() => onSelectDepartment(department)} />)}
+        </div>
+      </section>
+      <footer className="selection-footer">AIESEC in Kandy <span aria-hidden="true">✦</span> Leadership Body 27.28</footer>
+    </main>
+  )
+}
+
+type LeaderProfile = { name: string; role: string }
+
+const frontOfficeLeaders: LeaderProfile[] = [
+  { name: 'Imarah', role: 'LCVP iGV B2B' },
+  { name: 'Dihan', role: 'LCVP iGV M & IR' },
+  { name: 'Isuru', role: 'LCVP iGV VD' },
+  { name: 'Roneth', role: 'LCVP oGV B2B & B2C' },
+  { name: 'Nethmi', role: 'LCVP oGV PS' },
+  { name: 'Hinduijah', role: 'LCVP iGT B2B & VD' },
+  { name: 'Dilshini', role: 'LCVP iGT M & IR' },
+  { name: 'Dinuja', role: 'LCVP oGT B2B & B2C' },
+  { name: 'Tanya', role: 'LCVP oGT PS' },
+]
+
+const backOfficeLeaders: LeaderProfile[] = [
+  { name: 'Apurwa', role: 'LCVP FnL' },
+  { name: 'Kavishka', role: 'LCVP TM' },
+  { name: 'Thaniya', role: 'LCVP EM' },
+  { name: 'Rusdi', role: 'LCVP BD' },
+  { name: 'Hansani', role: 'LCVP MKT' },
+  { name: 'Ryan', role: 'LCVP PR & IM' },
+]
+
+function LeaderCard({ leader, index, featured = false }: { leader: LeaderProfile; index: number; featured?: boolean }) {
+  return (
+    <article className={`leader-card${featured ? ' leader-card--featured' : ''}`} style={{ '--card-index': index } as CSSProperties}>
+      <div className="leader-photo-placeholder" aria-label="Portrait placeholder">
+        <span aria-hidden="true">✦</span>
+        <small>Portrait coming soon</small>
+      </div>
+      <div className="leader-card-caption">
+        <h3>{leader.name}</h3>
+        <p>{leader.role}</p>
+      </div>
+    </article>
+  )
+}
+
+function MeetLBPage({ onNavigate }: { onNavigate: (destination: CourtNavDestination) => void }) {
+  return (
+    <main className="selection meet-lb-page screen-enter">
+      <CourtNavigation onNavigate={onNavigate} />
+      <header className="selection-intro">
+        <p className="eyebrow">AIESEC IN KANDY · 27.28</p>
+        <h1>Meet the Leadership Body</h1>
+        <p className="intro-ornament" aria-hidden="true">✦</p>
+      </header>
+      <section className="lcp-section" aria-labelledby="lcp-heading">
+        <SectionHeading><span id="lcp-heading">Local Committee President</span></SectionHeading>
+        <div className="lcp-card-wrap">
+          <LeaderCard leader={{ name: 'LCP', role: 'Local Committee President' }} index={0} featured />
+        </div>
+      </section>
+      <section className="leader-section" aria-labelledby="front-leaders-heading">
+        <SectionHeading><span id="front-leaders-heading">Front Office</span></SectionHeading>
+        <div className="leader-grid leader-grid--front">
+          {frontOfficeLeaders.map((leader, index) => <LeaderCard key={leader.name} leader={leader} index={index} />)}
+        </div>
+      </section>
+      <section className="leader-section leader-section--back" aria-labelledby="back-leaders-heading">
+        <SectionHeading><span id="back-leaders-heading">Back Office</span></SectionHeading>
+        <div className="leader-grid leader-grid--back">
+          {backOfficeLeaders.map((leader, index) => <LeaderCard key={leader.name} leader={leader} index={index + frontOfficeLeaders.length} />)}
+        </div>
+      </section>
+      <footer className="selection-footer">AIESEC in Kandy <span aria-hidden="true">✦</span> Leadership Body 27.28</footer>
+    </main>
+  )
+}
+
+function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
+  department: Department
+  onApply: (position: Position) => void
+  scrollExiting: boolean
+  onNavigate: (destination: CourtNavDestination) => void
+}) {
+  const departmentPositions = getDepartmentPositions(department.id)
+
+  return (
+    <main className="department-detail" data-department-id={department.id}>
+      <CourtNavigation onNavigate={onNavigate} />
+      <div className="department-scroll-layout">
+        <header className="department-detail-heading">
+          <p className="eyebrow">{department.name} · LEADERSHIP BODY 27.28</p>
+          <h1>{department.subtitle}</h1>
+        </header>
+        <ScrollCanvas className="department-scroll" isExiting={scrollExiting}>
+          <section className="scroll-role-list" aria-label={`${department.name} positions`}>
+            {departmentPositions.map((position) => (
+              <article className="scroll-position-row" key={position.positionId}>
+                <h2>{position.name}</h2>
+                <button className="scroll-position-apply" type="button" data-position-id={position.positionId} onClick={() => onApply(position)}>
+                  Apply <span aria-hidden="true">›</span>
+                </button>
+              </article>
+            ))}
+          </section>
+        </ScrollCanvas>
+      </div>
+    </main>
+  )
+}
+
+function FunctionPage({ department, position, scrollExiting, onNavigate }: {
+  department: Department
+  position: Position
+  scrollExiting: boolean
+  onNavigate: (destination: CourtNavDestination) => void
+}) {
+  return (
+    <main
+      className="function-page"
+      aria-label={`${position.name} function application page`}
+      data-department-id={position.departmentId}
+      data-position-id={position.positionId}
+      data-position-name={position.name}
+    >
+      <CourtNavigation onNavigate={onNavigate} />
+      <div className="function-scroll-layout">
+        <header className="function-position-title">
+          <p className="eyebrow">{department.name} · LEADERSHIP BODY 27.28</p>
+          <h1>{position.name}</h1>
+        </header>
+        <ScrollCanvas className="function-scroll" layout="full" label={`${position.name} role details`} isExiting={scrollExiting}>
+          <section className="function-role-content" aria-label={`Responsibilities and job description for ${position.name}`}>
+            <h2>Your responsibilities as {position.name}</h2>
+            <div className="function-jd-placeholder" aria-label="Job description placeholder">
+              <p>Job description placeholder</p>
+              <span />
+              <span />
+              <span />
+            </div>
+            <button className="function-apply-disabled" type="button" disabled>Apply</button>
+          </section>
+        </ScrollCanvas>
+      </div>
+    </main>
+  )
+}
+
+function NotFound({ onNavigate }: { onNavigate: (destination: CourtNavDestination) => void }) {
+  return (
+    <main className="selection screen-enter">
+      <CourtNavigation onNavigate={onNavigate} />
+      <p className="route-error">This page could not be found.</p>
+    </main>
+  )
+}
+
+export default function App() {
+  const { route, scrollExiting } = useHashRoute()
+  const department = route.page === 'department' || route.page === 'function'
+    ? departments.find((item) => item.id === route.departmentId)
+    : undefined
+  const position = route.page === 'function' && department
+    ? getPosition(route.departmentId, route.positionId)
+    : undefined
+
+  const onNavigateFlag = (destination: CourtNavDestination) => {
+    if (destination === 'home') {
+      navigate('/')
+    } else if (destination === 'roles') {
+      navigate('/departments')
+    } else if (destination === 'meet-lb') {
+      navigate('/meet-lb')
+    }
+  }
+
+  useEffect(() => {
+    document.title = position
+      ? `${position.name} | AIESEC in Kandy 27.28`
+      : department
+        ? `${department.name} | AIESEC in Kandy 27.28`
+        : 'AIESEC in Kandy | Leadership Body 27.28'
+  }, [department, position])
+
+  if (route.page === 'landing') return <LandingPage onApply={() => navigate('/departments')} onNavigate={onNavigateFlag} />
+  if (route.page === 'meet-lb') return <MeetLBPage onNavigate={onNavigateFlag} />
+  if (route.page === 'departments') {
+    return <DepartmentSelection onSelectDepartment={(item) => navigate(`/department/${item.id}`)} onNavigate={onNavigateFlag} />
+  }
+  if (route.page === 'department' && department) {
+    return <DepartmentPage
+      department={department}
+      onApply={(item) => navigate(`/function/${item.departmentId}/${item.positionId}`)}
+      scrollExiting={scrollExiting}
+      onNavigate={onNavigateFlag}
+    />
+  }
+  if (route.page === 'function' && department && position) {
+    return <FunctionPage department={department} position={position} scrollExiting={scrollExiting} onNavigate={onNavigateFlag} />
+  }
+  return <NotFound onNavigate={onNavigateFlag} />
+}
