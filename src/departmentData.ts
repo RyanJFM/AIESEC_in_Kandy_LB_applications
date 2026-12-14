@@ -21,14 +21,14 @@ export const backOffice: Department[] = [
   { id: 'prim', name: 'PR & IM', subtitle: 'Public Relations & Information Management', image: prImage, position: 'center 28%' },
   { id: 'mkt', name: 'MKT', subtitle: 'Marketing', image: mktImage, position: 'center 31%' },
 ]
-import igvImage from '../media/functions/IGV.jpeg'
-import ogvImage from '../media/functions/OGV.jpeg'
-import igtImage from '../media/functions/IGT.jpeg'
-import ogtImage from '../media/functions/OGT.jpeg'
-import tmImage from '../media/functions/TM.jpeg'
-import fnlImage from '../media/functions/FnL.jpeg'
-import bdImage from '../media/functions/BD.jpeg'
-import emImage from '../media/functions/EM.jpeg'
-import prImage from '../media/functions/PR.jpeg'
-import mktImage from '../media/functions/MkT.jpeg'
+import igvImage from '../media/functions/IGV.webp'
+import ogvImage from '../media/functions/OGV.webp'
+import igtImage from '../media/functions/IGT.webp'
+import ogtImage from '../media/functions/OGT.webp'
+import tmImage from '../media/functions/TM.webp'
+import fnlImage from '../media/functions/FnL.webp'
+import bdImage from '../media/functions/BD.webp'
+import emImage from '../media/functions/EM.webp'
+import prImage from '../media/functions/PR.webp'
+import mktImage from '../media/functions/MkT.webp'
 

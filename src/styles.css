@@ -82,7 +82,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   position: absolute;
   z-index: 1;
   inset: -16px;
-  background: url('../media/landing_page/landing_page.png') center / contain no-repeat;
+  background: url('../media/landing_page/landing_page.webp') center / contain no-repeat;
   filter: blur(13px);
   opacity: .68;
   pointer-events: none;
@@ -112,6 +112,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   filter: blur(8px) brightness(.72);
   transform: scale(1.04);
 }
+.landing-mobile-panels { display: none; }
 .landing--letter-active::before { filter: blur(17px); opacity: .78; }
 .landing--letter-active::after { opacity: .18; }
 .landing-letter-flight {
@@ -208,7 +209,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   position: fixed;
   z-index: -2;
   inset: 0;
-  background: linear-gradient(#22120fd9, #261510c9 48%, #21130fe6), url('../media/background/sub_office_background.jpeg') center / cover no-repeat;
+  background: linear-gradient(#22120fd9, #261510c9 48%, #21130fe6), url('../media/background/sub_office_background.webp') center / cover no-repeat;
 }
 .selection::after {
   content: '';
@@ -453,6 +454,25 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   .landing { display: flex; flex-direction: column; justify-content: center; padding-block: 16px; }
   .landing-artwork { width: 100%; height: auto; object-fit: contain; }
 }
+@media (max-width: 700px) {
+  .landing { min-height: 100svh; height: 100svh; padding: 0; overflow: hidden; }
+  .landing-artwork { display: none; }
+  .landing-mobile-panels { display: block; position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #21140f; }
+  .landing-mobile-panel {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: max(177.7svh, 300vw) auto;
+    opacity: 0;
+    transition: opacity .8s ease-in-out;
+  }
+  .landing-mobile-panel--left { background-position: left center; }
+  .landing-mobile-panel--center { background-position: center center; }
+  .landing-mobile-panel--right { background-position: right center; }
+  .landing-mobile-panels--0 .landing-mobile-panel--center,
+  .landing-mobile-panels--1 .landing-mobile-panel--left,
+  .landing-mobile-panels--2 .landing-mobile-panel--right { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -468,7 +488,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   overflow-x: clip;
   background:
     linear-gradient(#21140f24, #21140f24),
-    url('../media/background/sub_office_background.jpeg') center / cover fixed no-repeat;
+    url('../media/background/sub_office_background.webp') center / cover fixed no-repeat;
 }
 .department-scroll-layout {
   width: min(96vw, 1380px);
@@ -613,7 +633,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   inset: 0;
   background:
     linear-gradient(180deg, #1c100bb5, #20120db0),
-    url('../media/background/sub_office_background.jpeg') center / cover no-repeat;
+    url('../media/background/sub_office_background.webp') center / cover no-repeat;
 }
 .function-scroll-layout {
   width: min(96vw, 1380px);
@@ -740,7 +760,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
     border-image-width: 42px;
     border-image-repeat: stretch;
   }
-  .function-scroll-layout .function-scroll.scroll-stage--open { border-image-source: url('../media/background/scroll.png'); }
+  .function-scroll-layout .function-scroll.scroll-stage--open { border-image-source: url('../media/background/scroll.webp'); }
   .function-scroll-layout .function-scroll .scroll-artwork {
     position: absolute;
     z-index: 2;
@@ -768,7 +788,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
     border-image-repeat: stretch;
   }
   .department-scroll-layout { width: min(100%, 560px); }
-  .department-detail .department-scroll.scroll-stage--open { border-image-source: url('../media/background/scroll.png'); }
+  .department-detail .department-scroll.scroll-stage--open { border-image-source: url('../media/background/scroll.webp'); }
   .department-detail .department-scroll .scroll-artwork {
     position: absolute;
     z-index: 2;

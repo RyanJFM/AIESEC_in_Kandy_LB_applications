@@ -1,18 +1,29 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import landingArtwork from '../media/landing_page/landing_page.png'
-import backOfLetterArtwork from '../media/letter/back_of_letter.png'
-import frontOfLetterArtwork from '../media/letter/front_of_letter.png'
-import openedLetterArtwork from '../media/letter/opened_letter.png'
-import navigationArtwork from '../media/navigation_bar/navigation_bar_clean.png'
-import fullyScrolledArtwork from '../media/background/fully_scrolled.png'
-import scrollArtwork from '../media/background/scroll.png'
-import scrollStart1Artwork from '../media/background/scroll_start_1.png'
-import scrollStart2Artwork from '../media/background/scroll_start_2.png'
-import scrollStart3Artwork from '../media/background/scroll_start_3.png'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import landingArtwork from '../media/landing_page/landing_page.webp'
+import backOfLetterArtwork from '../media/letter/back_of_letter.webp'
+import frontOfLetterArtwork from '../media/letter/front_of_letter.webp'
+import openedLetterArtwork from '../media/letter/opened_letter.webp'
+import navigationArtwork from '../media/navigation_bar/navigation_bar_clean.webp'
+import fullyScrolledArtwork from '../media/background/fully_scrolled.webp'
+import scrollArtwork from '../media/background/scroll.webp'
+import scrollStart1Artwork from '../media/background/scroll_start_1.webp'
+import scrollStart2Artwork from '../media/background/scroll_start_2.webp'
+import scrollStart3Artwork from '../media/background/scroll_start_3.webp'
 import { backOffice, frontOffice, type Department } from './departmentData'
 import { getDepartmentPositions, getPosition, type Position } from './positionData'
 
 const departments = [...frontOffice, ...backOffice]
+const letterArtwork = [backOfLetterArtwork, frontOfLetterArtwork, openedLetterArtwork]
+
+function preloadImage(source: string): Promise<void> {
+  return new Promise((resolve) => {
+    const image = new Image()
+    image.onload = () => resolve()
+    image.onerror = () => resolve()
+    image.src = source
+    if (image.complete) resolve()
+  })
+}
 
 type Route =
   | { page: 'landing' }
@@ -100,6 +111,35 @@ type LandingLetterPhase = 'idle' | 'flipping' | 'gliding' | 'opened' | 'departin
 
 function LandingPage({ onApply, onNavigate }: { onApply: () => void; onNavigate: (destination: CourtNavDestination) => void }) {
   const [letterPhase, setLetterPhase] = useState<LandingLetterPhase>('idle')
+  const [mobilePanel, setMobilePanel] = useState(0)
+  const [letterImagesReady, setLetterImagesReady] = useState(false)
+  const letterPreload = useRef<Promise<void> | null>(null)
+  const shouldOpenLetter = useRef(false)
+
+  const ensureLetterImages = () => {
+    if (!letterPreload.current) {
+      letterPreload.current = Promise.all(letterArtwork.map(preloadImage)).then(() => {
+        setLetterImagesReady(true)
+        if (shouldOpenLetter.current) setLetterPhase('flipping')
+      })
+    }
+    return letterPreload.current
+  }
+
+  useEffect(() => {
+    // Warm the small, optimized artwork early so a click in the first few
+    // seconds can start the animation immediately.
+    const timer = window.setTimeout(() => { void ensureLetterImages() }, 300)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 700px)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!mobile.matches || reducedMotion.matches) return
+    const timer = window.setInterval(() => setMobilePanel((panel) => (panel + 1) % 3), 2000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   useEffect(() => {
     if (letterPhase !== 'opened') return
@@ -124,6 +164,11 @@ function LandingPage({ onApply, onNavigate }: { onApply: () => void; onNavigate:
         alt="An illustrated royal court gathering in Kandy"
         fetchPriority="high"
       />
+      <div className={`landing-mobile-panels landing-mobile-panels--${mobilePanel}`} aria-hidden="true">
+        <div className="landing-mobile-panel landing-mobile-panel--left" style={{ backgroundImage: `url(${landingArtwork})` }} />
+        <div className="landing-mobile-panel landing-mobile-panel--center" style={{ backgroundImage: `url(${landingArtwork})` }} />
+        <div className="landing-mobile-panel landing-mobile-panel--right" style={{ backgroundImage: `url(${landingArtwork})` }} />
+      </div>
       <div
         className={`landing-letter-flight${letterPhase === 'gliding' || letterPhase === 'opened' || letterPhase === 'departing' ? ' landing-letter-flight--centered' : ''}${letterPhase === 'departing' ? ' landing-letter-flight--departing' : ''}`}
         onTransitionEnd={(event) => {
@@ -135,12 +180,18 @@ function LandingPage({ onApply, onNavigate }: { onApply: () => void; onNavigate:
           type="button"
           aria-label="Open the Apply for LB letter"
           disabled={letterPhase !== 'idle'}
+          onPointerEnter={() => { void ensureLetterImages() }}
+          onFocus={() => { void ensureLetterImages() }}
           onClick={() => {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
               onApply()
               return
             }
-            setLetterPhase('flipping')
+            if (letterImagesReady) setLetterPhase('flipping')
+            else {
+              shouldOpenLetter.current = true
+              void ensureLetterImages()
+            }
           }}
         >
           <span
@@ -149,10 +200,10 @@ function LandingPage({ onApply, onNavigate }: { onApply: () => void; onNavigate:
               if (letterPhase === 'flipping' && event.animationName === 'letter-flip-to-front') setLetterPhase('gliding')
             }}
           >
-            <img className="landing-letter-face landing-letter-face--back" src={backOfLetterArtwork} alt="" />
-            <img className="landing-letter-face landing-letter-face--front" src={frontOfLetterArtwork} alt="" />
+            <img className="landing-letter-face landing-letter-face--back" src={letterImagesReady ? backOfLetterArtwork : undefined} alt="" />
+            <img className="landing-letter-face landing-letter-face--front" src={letterImagesReady ? frontOfLetterArtwork : undefined} alt="" />
           </span>
-          <img className="landing-letter-opened" src={openedLetterArtwork} alt="" />
+          <img className="landing-letter-opened" src={letterImagesReady ? openedLetterArtwork : undefined} alt="" />
         </button>
       </div>
     </main>
@@ -186,16 +237,19 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
 
   useEffect(() => {
     let cancelled = false
-    Promise.all(frames.map((source) => new Promise<void>((resolve) => {
-      const image = new Image()
-      image.onload = () => resolve()
-      image.onerror = () => resolve()
-      image.src = source
-      if (image.complete) resolve()
-    }))).then(() => {
-      if (!cancelled) setFramesReady(true)
+    const timers: number[] = []
+    void preloadImage(frames[0]).then(() => {
+      if (cancelled) return
+      setFramesReady(true)
+      // Prime one animation frame at a time, ahead of its 170 ms transition.
+      frames.slice(1).forEach((source, index) => {
+        timers.push(window.setTimeout(() => { void preloadImage(source) }, index * 100))
+      })
     })
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+      timers.forEach(window.clearTimeout)
+    }
   }, [])
 
   useEffect(() => {
@@ -336,7 +390,7 @@ function MeetLBPage({ onNavigate }: { onNavigate: (destination: CourtNavDestinat
       <CourtNavigation onNavigate={onNavigate} />
       <header className="selection-intro">
         <p className="eyebrow">AIESEC IN KANDY · 27.28</p>
-        <h1>Meet the Leadership Body</h1>
+        <h1>Meet the Executive Body</h1>
         <p className="intro-ornament" aria-hidden="true">✦</p>
       </header>
       <section className="lcp-section" aria-labelledby="lcp-heading">
