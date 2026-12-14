@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import landingArtwork from '../media/landing_page/landing_page.webp'
+import landingArtwork from '../media/landing_page/landing_page.jpeg'
 import backOfLetterArtwork from '../media/letter/back_of_letter.webp'
 import frontOfLetterArtwork from '../media/letter/front_of_letter.webp'
 import openedLetterArtwork from '../media/letter/opened_letter.webp'
@@ -9,10 +9,33 @@ import scrollArtwork from '../media/background/scroll.webp'
 import scrollStart1Artwork from '../media/background/scroll_start_1.webp'
 import scrollStart2Artwork from '../media/background/scroll_start_2.webp'
 import scrollStart3Artwork from '../media/background/scroll_start_3.webp'
+import orangeOfficeFlag from '../media/flags/office_flag_orange.webp'
+import goldOfficeFlag from '../media/flags/office_flag_gold.webp'
+import purpleOfficeFlag from '../media/flags/office_flag_purple.webp'
 import { backOffice, frontOffice, type Department } from './departmentData'
 import { getDepartmentPositions, getPosition, type Position } from './positionData'
 
 const departments = [...frontOffice, ...backOffice]
+type Office = { id: string; label: string; leader: string; role: string; motto: string; flag: string; positionNames: string[] }
+const officeData: Record<string, Office[]> = {
+  igv: [
+    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['Matching Manager', 'Opportunity Expansion TL', 'Matching Team Leader'] },
+    { id: 'mir', label: 'iGV M & IR', leader: 'Dihan', role: 'LCVP iGV M & IR', motto: 'Bridge New Worlds', flag: purpleOfficeFlag, positionNames: ['IR Manager', 'IR Team Leader'] },
+    { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Team Leader'] },
+  ],
+  ogv: [
+    { id: 'b2b-b2c', label: 'oGV B2B & B2C', leader: 'Roneth', role: 'LCVP oGV B2B & B2C', motto: 'Answer the Call', flag: purpleOfficeFlag, positionNames: ['B2C Manager', 'B2B Team Leader', 'CXP Team Leader', 'IR Team Leader'] },
+    { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['Physical Outreach Team Leader', 'Digital Marketing Team Leader'] },
+  ],
+  igt: [
+    { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hinduijah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Specialist', 'B2B Team Leader'] },
+    { id: 'mir', label: 'iGT M & IR', leader: 'Dilshini', role: 'LCVP iGT M & IR', motto: 'Bridge New Worlds', flag: goldOfficeFlag, positionNames: ['Matching Manager', 'IR Manager', 'Matching Team Leader'] },
+  ],
+  ogt: [
+    { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['Campaign Manager', 'CR Team Leader (oGTe)', 'CR Team Leader (oGTa)'] },
+    { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['Digital Campaign TL', 'Physical Campaign TL'] },
+  ],
+}
 const letterArtwork = [backOfLetterArtwork, frontOfLetterArtwork, openedLetterArtwork]
 
 function preloadImage(source: string): Promise<void> {
@@ -30,6 +53,7 @@ type Route =
   | { page: 'departments' }
   | { page: 'meet-lb' }
   | { page: 'department'; departmentId: string }
+  | { page: 'office'; departmentId: string; officeId: string }
   | { page: 'function'; departmentId: string; positionId: string }
   | { page: 'not-found' }
 
@@ -44,6 +68,9 @@ function readRoute(): Route {
   if (parts.length === 1 && parts[0] === 'meet-lb') return { page: 'meet-lb' }
   if (parts.length === 2 && parts[0] === 'department' && departments.some((item) => item.id === parts[1])) {
     return { page: 'department', departmentId: parts[1] }
+  }
+  if (parts.length === 4 && parts[0] === 'department' && parts[2] === 'office' && departments.some((item) => item.id === parts[1]) && officeData[parts[1]]?.some((office) => office.id === parts[3])) {
+    return { page: 'office', departmentId: parts[1], officeId: parts[3] }
   }
   if (parts.length === 3 && parts[0] === 'function' && getPosition(parts[1], parts[2])) {
     return { page: 'function', departmentId: parts[1], positionId: parts[2] }
@@ -67,7 +94,7 @@ function useHashRoute(): { route: Route; scrollExiting: boolean } {
         return
       }
 
-      const hasScroll = displayedRoute.page === 'department' || displayedRoute.page === 'function'
+      const hasScroll = displayedRoute.page === 'office' || displayedRoute.page === 'function' || (displayedRoute.page === 'department' && !officeData[displayedRoute.departmentId])
       if (hasScroll) {
         window.clearTimeout(exitTimer)
         setScrollExiting(true)
@@ -220,12 +247,15 @@ function SectionHeading({ children }: { children: ReactNode }) {
   )
 }
 
-function ScrollCanvas({ className = '', children, isExiting = false, layout = 'split', label }: {
+function ScrollCanvas({ className = '', children, isExiting = false, layout = 'split', label, hideArtwork = false, lcvpName = 'LCVP name', lcvpRole = 'LCVP quote' }: {
   className?: string
   children?: ReactNode
   isExiting?: boolean
   layout?: 'split' | 'full'
   label?: string
+  hideArtwork?: boolean
+  lcvpName?: string
+  lcvpRole?: string
 }) {
   const hasContent = Boolean(children)
   const isSplit = hasContent && layout === 'split'
@@ -236,6 +266,10 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
   const frames = [fullyScrolledArtwork, scrollStart1Artwork, scrollStart2Artwork, scrollStart3Artwork, scrollArtwork]
 
   useEffect(() => {
+    if (hideArtwork) {
+      setFramesReady(true)
+      return
+    }
     let cancelled = false
     const timers: number[] = []
     void preloadImage(frames[0]).then(() => {
@@ -250,10 +284,16 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
       cancelled = true
       timers.forEach(window.clearTimeout)
     }
-  }, [])
+  }, [hideArtwork])
 
   useEffect(() => {
     if (!framesReady) return
+    if (hideArtwork) {
+      setFrame(4)
+      setIsOpen(!isExiting)
+      setIsRollingAway(false)
+      return
+    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const timers: number[] = []
     if (isExiting) {
@@ -284,14 +324,14 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
 
   return (
     <section className={`scroll-stage${isOpen ? ' scroll-stage--open' : ''}${isExiting ? ' scroll-stage--exiting' : ''}${isRollingAway ? ' scroll-stage--rolling-away' : ''} ${className}`} aria-label={label ?? (hasContent ? 'Department roles on parchment scroll' : 'Blank application scroll')}>
-      <img className="scroll-artwork" src={frames[frame]} alt="" aria-hidden="true" />
+      {!hideArtwork && <img className="scroll-artwork" src={frames[frame]} alt="" aria-hidden="true" />}
       <div className={`scroll-content${isSplit ? ' scroll-content--split' : ''}${hasContent && layout === 'full' ? ' scroll-content--full' : ''}${isOpen ? ' scroll-content--visible' : ''}`} aria-hidden={!isOpen || !hasContent}>
         {isSplit ? <>
           <section className="scroll-lcvp-side" aria-label="LCVP profile placeholders">
             <h2>Meet the LCVP</h2>
             <div className="lcvp-photo-placeholder" aria-label="LCVP photo placeholder" />
-            <p className="lcvp-name-placeholder">LCVP name</p>
-            <p className="lcvp-quote-placeholder">LCVP quote</p>
+            <p className="lcvp-name-placeholder">{lcvpName}</p>
+            <p className="lcvp-quote-placeholder">{lcvpRole}</p>
           </section>
           <div className="scroll-role-side">{children}</div>
         </> : hasContent ? children : null}
@@ -322,7 +362,7 @@ function DepartmentCard({ department, index, onSelect }: { department: Departmen
 
 function DepartmentSelection({ onSelectDepartment, onNavigate }: { onSelectDepartment: (department: Department) => void; onNavigate: (destination: CourtNavDestination) => void }) {
   return (
-    <main className="selection screen-enter">
+    <main className="selection selection--departments screen-enter">
       <CourtNavigation onNavigate={onNavigate} />
       <header className="selection-intro">
         <p className="eyebrow">AIESEC IN KANDY · 27.28</p>
@@ -423,6 +463,29 @@ function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
   onNavigate: (destination: CourtNavDestination) => void
 }) {
   const departmentPositions = getDepartmentPositions(department.id)
+  const offices = officeData[department.id]
+  const [selectedOfficeId, setSelectedOfficeId] = useState<string | null>(null)
+  const leaderByDepartment: Record<string, string> = { tm: 'Kavishka', fnl: 'Apurwa', bd: 'Rusdi', em: 'Thaniya', prim: 'Ryan', mkt: 'Hansani' }
+
+  if (offices) return (
+    <main className="department-detail department-office-selection" data-department-id={department.id}>
+      <CourtNavigation onNavigate={onNavigate} />
+      <div className="department-scroll-layout">
+        <header className="department-detail-heading"><p className="eyebrow">{department.name} · LEADERSHIP BODY 27.28</p><h1>Choose an office</h1></header>
+        <ScrollCanvas className="department-scroll" layout="full" hideArtwork isExiting={scrollExiting}>
+          <div className={`office-choice-grid office-choice-grid--${offices.length}${selectedOfficeId ? ' office-choice-grid--departing' : ''}`}>
+            {offices.map((office) => <button className="office-choice" type="button" key={office.id} aria-label={`${office.label}, led by ${office.leader}`} onClick={() => {
+              setSelectedOfficeId(office.id)
+              window.setTimeout(() => navigate(`/department/${department.id}/office/${office.id}`), 280)
+            }}>
+              <img src={office.flag} alt="" aria-hidden="true" decoding="async" fetchPriority="high" /><span className="office-choice-motto">{office.motto}</span><strong>{office.label}</strong><span className="office-choice-leader"><small>LCVP</small>{office.leader}</span>
+            </button>)}
+          </div>
+        </ScrollCanvas>
+      </div>
+    </main>
+  )
+  const leaderName = leaderByDepartment[department.id] ?? 'LCVP'
 
   return (
     <main className="department-detail" data-department-id={department.id}>
@@ -432,7 +495,7 @@ function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
           <p className="eyebrow">{department.name} · LEADERSHIP BODY 27.28</p>
           <h1>{department.subtitle}</h1>
         </header>
-        <ScrollCanvas className="department-scroll" isExiting={scrollExiting}>
+        <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={leaderName} lcvpRole={`LCVP ${department.name}`}>
           <section className="scroll-role-list" aria-label={`${department.name} positions`}>
             {departmentPositions.map((position) => (
               <article className="scroll-position-row" key={position.positionId}>
@@ -447,6 +510,21 @@ function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
       </div>
     </main>
   )
+}
+
+function OfficePage({ department, office, onApply, scrollExiting, onNavigate }: { department: Department; office: Office; onApply: (position: Position) => void; scrollExiting: boolean; onNavigate: (destination: CourtNavDestination) => void }) {
+  const positions = getDepartmentPositions(department.id).filter((position) => office.positionNames.includes(position.name))
+  return <main className="department-detail screen-enter" data-department-id={department.id}>
+    <CourtNavigation onNavigate={onNavigate} />
+    <div className="department-scroll-layout">
+      <header className="department-detail-heading"><p className="eyebrow">{office.role} · LEADERSHIP BODY 27.28</p><h1>{office.label} roles</h1></header>
+      <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={office.leader} lcvpRole={office.role}>
+        <section className="scroll-role-list" aria-label={`${office.label} positions`}>
+          {positions.map((position) => <article className="scroll-position-row" key={position.positionId}><h2>{position.name}</h2><button className="scroll-position-apply" type="button" onClick={() => onApply(position)}>Apply <span aria-hidden="true">›</span></button></article>)}
+        </section>
+      </ScrollCanvas>
+    </div>
+  </main>
 }
 
 function FunctionPage({ department, position, scrollExiting, onNavigate }: {
@@ -497,7 +575,7 @@ function NotFound({ onNavigate }: { onNavigate: (destination: CourtNavDestinatio
 
 export default function App() {
   const { route, scrollExiting } = useHashRoute()
-  const department = route.page === 'department' || route.page === 'function'
+  const department = route.page === 'department' || route.page === 'office' || route.page === 'function'
     ? departments.find((item) => item.id === route.departmentId)
     : undefined
   const position = route.page === 'function' && department
@@ -534,6 +612,10 @@ export default function App() {
       scrollExiting={scrollExiting}
       onNavigate={onNavigateFlag}
     />
+  }
+  if (route.page === 'office' && department) {
+    const office = officeData[route.departmentId]?.find((item) => item.id === route.officeId)
+    if (office) return <OfficePage department={department} office={office} onApply={(item) => navigate(`/function/${item.departmentId}/${item.positionId}`)} scrollExiting={scrollExiting} onNavigate={onNavigateFlag} />
   }
   if (route.page === 'function' && department && position) {
     return <FunctionPage department={department} position={position} scrollExiting={scrollExiting} onNavigate={onNavigateFlag} />
