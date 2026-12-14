@@ -17,7 +17,7 @@ export const backOffice: Department[] = [
   { id: 'tm', name: 'TM', subtitle: 'Talent Management', image: tmImage, position: 'center 30%' },
   { id: 'fnl', name: 'FnL', subtitle: 'Finance & Legal', image: fnlImage, position: 'center 31%' },
   { id: 'bd', name: 'BD', subtitle: 'Business Development', image: bdImage, position: 'center 30%' },
-  { id: 'em', name: 'EM', subtitle: 'Entity Management', image: emImage, position: 'center 28%' },
+  { id: 'em', name: 'EM', subtitle: 'Expansions Management', image: emImage, position: 'center 28%' },
   { id: 'prim', name: 'PR & IM', subtitle: 'Public Relations & Information Management', image: prImage, position: 'center 28%' },
   { id: 'mkt', name: 'MKT', subtitle: 'Marketing', image: mktImage, position: 'center 31%' },
 ]
