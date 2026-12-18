@@ -61,10 +61,7 @@ const currentPositions: DepartmentPositionList[] = [
   },
   {
     departmentId: 'fnl',
-    positions: [
-      'iCX Finances Manager', 'oGX Finances Manager', 'Event Operations & Logistics Manager',
-      'Finance Education & Legal Operations Manager', 'Finance Specialist',
-    ],
+    positions: ['Finance Specialist x2'],
   },
   {
     departmentId: 'bd',
@@ -207,7 +204,7 @@ const jobDescriptions: Record<string, string[]> = {
     'Coordinate with other functions and keep information updated.',
     'Maintain a Google Drive of important PR documents and resources.',
   ],
-  'fnl:Finance Specialist': [
+  'fnl:Finance Specialist x2': [
     'Assist the LCVP Finance in preparing product internal budgets and finance reports.',
     'Assist the LCVP Finance in recording monthly revenues and expenses.',
     'Maintain finance trackers by collecting invoices and other proof documents.',
