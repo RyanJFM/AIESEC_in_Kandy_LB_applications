@@ -32,9 +32,7 @@ const currentPositions: DepartmentPositionList[] = [
       'B2B TL',
       'PS Manager',
       'CXP Team Leader (x2)',
-      'CXP Member (x6 total)',
       'IR Team Leader (x2)',
-      'IR Member (x4 total)',
     ],
   },
   {
@@ -496,14 +494,8 @@ const jobDescriptions: Record<string, string[]> = {
   'ogv:CXP Team Leader (x2)': [
     'Lead EP conversion and customer experience from Sign-up to Complete. Assign leads, coach members on consultations and interviews, oversee OPS, and ensure 100% Standards delivery.',
   ],
-  'ogv:CXP Member (x6 total)': [
-    'Act as an EP Manager. Contact sign-ups within 24 hours, guide EPs through EXPA applications, prepare them for interviews, track pre-departure logistics and visas, and collect testimonials.',
-  ],
   'ogv:IR Team Leader (x2)': [
     'Manage international entity partnerships and supply. Negotiate fast acceptance SLAs, audit host LC quality, align available slots with B2C and B2B campaigns, and handle escalations.',
-  ],
-  'ogv:IR Member (x4 total)': [
-    'Maintain daily communication with partner entities, update Hot Projects trackers for CXP, follow up on pending EP applications and interviews with host LCs, and scout new entity opportunities.',
   ],
   'ogv:B2C & B2B Manager': [
     'Manage, supervise, and align all B2C work.',
@@ -601,6 +593,9 @@ function toSlug(value: string): string {
 function getPositionLabel(sourceName: string): { name: string; listingSuffix?: string } {
   const countMatch = sourceName.match(/^(.*)\s+\(x(\d+)(?: total)?\)$/i)
   if (countMatch) return { name: countMatch[1], listingSuffix: `x${countMatch[2]}` }
+
+  const bareCountMatch = sourceName.match(/^(.*)\s+x(\d+)$/i)
+  if (bareCountMatch) return { name: bareCountMatch[1], listingSuffix: `x${bareCountMatch[2]}` }
 
   const memberMatch = sourceName.match(/^(.*)\s+\((\d+) members\)$/i)
   if (memberMatch) return { name: memberMatch[1], listingSuffix: `${memberMatch[2]} members` }

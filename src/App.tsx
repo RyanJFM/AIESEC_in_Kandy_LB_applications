@@ -25,7 +25,7 @@ const officeData: Record<string, Office[]> = {
   ],
   ogv: [
     { id: 'b2b-b2c', label: 'oGV B2C & B2B', leader: 'Roneth', role: 'LCVP oGV B2C', motto: 'Answer the Call', flag: purpleOfficeFlag, positionNames: ['B2C & B2B Manager', 'B2C TL Digital Marketing (National)', 'B2C TL Digital Marketing (Internal)', 'B2C TL Physical Outreach', 'B2B TL'] },
-    { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['PS Manager', 'CXP Team Leader (x2)', 'CXP Member (x6 total)', 'IR Team Leader (x2)', 'IR Member (x4 total)'] },
+    { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['PS Manager', 'CXP Team Leader (x2)', 'IR Team Leader (x2)'] },
   ],
   igt: [
     { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hinduijah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Manager', 'B2B Team Leader (x3)'] },
