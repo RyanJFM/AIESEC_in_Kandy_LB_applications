@@ -178,11 +178,12 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   z-index: 1;
   object-fit: contain;
   opacity: 0;
-  transition: opacity .55s ease;
+  transform: scale(1);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.25,1);
   pointer-events: none;
 }
 .landing--opened .landing-letter-opened,
-.landing--departing .landing-letter-opened { opacity: 1; }
+.landing--departing .landing-letter-opened { opacity: 1; transform: scale(1.28); }
 .landing--opened .landing-letter-flip,
 .landing--departing .landing-letter-flip { opacity: 0; transition: opacity .55s ease; }
 @keyframes letter-nudge {
@@ -445,6 +446,8 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   .court-flag:focus-visible { transform: rotate(2deg); }
   .landing-letter-flight { top: 78%; width: min(62vw, 250px, 26vh); }
   .landing-letter-flight--centered { top: 50%; width: min(94vw, 680px, 90vh); }
+  .landing--opened .landing-letter-opened,
+  .landing--departing .landing-letter-opened { transform: scale(1.04); }
   .selection { padding: 82px 16px 22px; }
   .selection--departments { padding-top: clamp(138px, 34vw, 185px); }
   .selection-intro { padding: 0 0 20px; }
