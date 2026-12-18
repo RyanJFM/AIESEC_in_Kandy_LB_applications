@@ -19,7 +19,7 @@ const departments = [...frontOffice, ...backOffice]
 type Office = { id: string; label: string; leader: string; role: string; motto: string; flag: string; positionNames: string[] }
 const officeData: Record<string, Office[]> = {
   igv: [
-    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['LCVP iGV B2B', 'Manager iGV B2B', 'Team Leader – Opportunity Expansion (Team 1 & Team 2)', 'Member – iGV B2B (x8 total)'] },
+    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['LCVP iGV B2B', 'Manager iGV B2B', 'Team Leader – Opportunity Expansion (Team 1 & Team 2)'] },
     { id: 'mir', label: 'iGV M & IR', leader: 'Dihan', role: 'LCVP iGV M & IR', motto: 'Bridge New Worlds', flag: purpleOfficeFlag, positionNames: ['iGV Marketing Team Leader (01)', 'Matching Manager (01)', 'IR Manager (01)', 'Matching Team Leader (02)', 'IR Team Leader (02)'] },
     { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Team Leader'] },
   ],
@@ -32,8 +32,8 @@ const officeData: Record<string, Office[]> = {
     { id: 'mir', label: 'iGT M & IR', leader: 'Dilshini', role: 'LCVP iGT M & IR', motto: 'Bridge New Worlds', flag: goldOfficeFlag, positionNames: ['Matching Manager', 'Matching Team Leader (x3)', 'IR Manager', 'IR Team Leader (x2)'] },
   ],
   ogt: [
-    { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['Campaign Manager', 'oGTe Marketing Team Leader', 'oGTe Marketing Member (x4)', 'oGTa Marketing Team Leader', 'oGTa Marketing Member (x4)'] },
-    { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['oGTe TL', 'oGTa TL', 'IR Calls Member', 'Opportunity Finding Member', 'Customer Relations Member (x2)', 'oGTa IR Calls Member', 'oGTa Opportunity Finding Member', 'oGTa Customer Relations Member (x2)'] },
+    { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['Campaign Manager', 'oGTe Marketing Team Leader', 'oGTa Marketing Team Leader'] },
+    { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['oGTe TL', 'oGTa TL'] },
   ],
 }
 const letterArtwork = [frontOfLetterArtwork, secondFrontOfLetterArtwork, openedLetterArtwork]

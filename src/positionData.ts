@@ -17,7 +17,7 @@ const currentPositions: DepartmentPositionList[] = [
     departmentId: 'igv',
     positions: [
       'LCVP iGV B2B', 'Manager iGV B2B',
-      'Team Leader – Opportunity Expansion (Team 1 & Team 2)', 'Member – iGV B2B (x8 total)',
+      'Team Leader – Opportunity Expansion (Team 1 & Team 2)',
       'iGV Marketing Team Leader (01)', 'Matching Manager (01)', 'IR Manager (01)',
       'VD Team Leader', 'Matching Team Leader (02)', 'IR Team Leader (02)',
     ],
@@ -46,10 +46,7 @@ const currentPositions: DepartmentPositionList[] = [
     departmentId: 'ogt',
     positions: [
       'Campaign Manager', 'IR Manager', 'oGTe TL', 'oGTa TL',
-      'IR Calls Member', 'Opportunity Finding Member', 'Customer Relations Member (x2)',
-      'oGTa IR Calls Member', 'oGTa Opportunity Finding Member', 'oGTa Customer Relations Member (x2)',
-      'oGTe Marketing Team Leader', 'oGTe Marketing Member (x4)',
-      'oGTa Marketing Team Leader', 'oGTa Marketing Member (x4)',
+      'oGTe Marketing Team Leader', 'oGTa Marketing Team Leader',
     ],
   },
   {
@@ -136,11 +133,6 @@ const jobDescriptions: Record<string, string[]> = {
     'Lead and guide four members.',
     'Plan and achieve team targets.',
     'Drive outreach and partnership development.',
-  ],
-  'igv:Member – iGV B2B (x8 total)': [
-    'Identify and approach potential organizations.',
-    'Support team goals and contribute to targets.',
-    'Build strong partnerships for AIESEC.',
   ],
   'tm:TM Manager': [
     'Oversee and coordinate all four branches of the Talent Management function.',
@@ -315,50 +307,20 @@ const jobDescriptions: Record<string, string[]> = {
     'Create national campaigns.',
     'Look for partnership opportunities.',
   ],
-  'ogt:oGTe Marketing Member (x4)': [
-    'Create marketing materials to engage applicants for global teaching opportunities.',
-  ],
   'ogt:oGTa Marketing Team Leader': [
     'Guide members in creating posts and video materials for global talent opportunities.',
     'Create national campaigns.',
     'Look for partnership opportunities.',
-  ],
-  'ogt:oGTa Marketing Member (x4)': [
-    'Create marketing materials to engage applicants for global talent opportunities.',
   ],
   'ogt:oGTe TL': [
     'Look after the outgoing teaching opportunities.',
     'Maintain clear knowledge of customer relations and international relation procedures, and downscale that knowledge to all four members.',
     'Guide members according to their performance, assigning one to IR calls, one to opportunity finding, and two to the CR process.',
   ],
-  'ogt:IR Calls Member': [
-    'Take IR calls, build synergy with other LCs, and create partnerships with new LCs according to EP needs and current CVs.',
-    'Maintain a clear understanding of the full OGT process and strong synergy with every function.',
-  ],
-  'ogt:Opportunity Finding Member': [
-    'Find the most suitable opportunities using the search tool, share them with the B2C team, and synergize with them.',
-    'Maintain a clear understanding of the full OGT process and strong synergy with every function.',
-  ],
-  'ogt:Customer Relations Member (x2)': [
-    'Contact EPs, match their CVs, and continue the process while synergizing with the IR members.',
-    'Maintain a clear understanding of the full OGT process and strong synergy with every function.',
-  ],
   'ogt:oGTa TL': [
     'Look after the outgoing talent opportunities.',
     'Maintain clear knowledge of customer relations and international relation procedures, and downscale that knowledge to all four members.',
     'Guide members according to their performance, assigning one to IR calls, one to opportunity finding, and two to the CR process.',
-  ],
-  'ogt:oGTa IR Calls Member': [
-    'Take IR calls, build synergy with other LCs, and create partnerships with new LCs according to EP needs and current CVs.',
-    'Maintain a clear understanding of the full OGT process and strong synergy with every function.',
-  ],
-  'ogt:oGTa Opportunity Finding Member': [
-    'Find the most suitable opportunities using the search tool, share them with the B2C team, and synergize with them.',
-    'Maintain a clear understanding of the full OGT process and strong synergy with every function.',
-  ],
-  'ogt:oGTa Customer Relations Member (x2)': [
-    'Contact EPs, match their CVs, and continue the process while synergizing with the IR members.',
-    'Maintain a clear understanding of the full OGT process and strong synergy with every function.',
   ],
   'igt:B2B Manager': [
     'Coach TLs to meet weekly and term targets and collect updates.',
