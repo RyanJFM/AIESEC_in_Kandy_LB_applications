@@ -2,6 +2,7 @@ export type Position = {
   departmentId: string
   positionId: string
   name: string
+  jobDescription?: string[]
 }
 
 type DepartmentPositionList = {
@@ -20,8 +21,11 @@ const currentPositions: DepartmentPositionList[] = [
   {
     departmentId: 'ogv',
     positions: [
-      'B2C Manager', 'B2B Team Leader', 'CXP Team Leader', 'IR Team Leader',
-      'Physical Outreach Team Leader', 'Digital Marketing Team Leader',
+      'B2C & B2B Manager',
+      'B2C TL Digital Marketing (National)',
+      'B2C TL Digital Marketing (Internal)',
+      'B2C TL Physical Outreach',
+      'B2B TL',
     ],
   },
   {
@@ -86,8 +90,8 @@ const existingPositionIds: Record<string, string> = {
   'igv:Opportunity Expansion TL': 'igv_opportunity_expansion_tl',
   'igv:Matching Team Leader': 'igv_matching_team_leader',
   'igv:IR Team Leader': 'igv_ir_team_leader',
-  'ogv:B2C Manager': 'ogv_b2c_manager',
-  'ogv:B2B Team Leader': 'ogv_b2b_team_leader',
+  'ogv:B2C & B2B Manager': 'ogv_b2c_manager',
+  'ogv:B2B TL': 'ogv_b2b_team_leader',
   'ogv:CXP Team Leader': 'ogv_cxp_team_leader',
   'ogv:IR Team Leader': 'ogv_ir_team_leader',
   'ogv:Physical Outreach Team Leader': 'ogv_physical_outreach_tl',
@@ -107,6 +111,79 @@ const existingPositionIds: Record<string, string> = {
   'prim:Media Presenter': 'prim_media_presenter',
 }
 
+const jobDescriptions: Record<string, string[]> = {
+  'ogv:B2C & B2B Manager': [
+    'Manage, supervise, and align all B2C work.',
+    'Plan and initiate digital and physical attraction campaigns along with TLs.',
+    'Attend all functional meetings and campaigns.',
+    'Carry out continuous market research to identify attraction opportunities.',
+    'Maintain a quality promotion calendar.',
+    'Assist TLs in managing and updating real-time, standard B2C trackers.',
+    'Plan and implement member training and downscale functional knowledge.',
+    'Organize member meet-ups and functional meetings.',
+    'Conduct monthly O2Os with TLs and teams to support their operations.',
+    'Maintain synergy among B2C TLs, the B2B TL, and oGV PS Manager and TLs.',
+    'Ensure member expectations are met, track member performance, and implement recognition strategies to boost engagement.',
+  ],
+  'ogv:B2C TL Digital Marketing (National)': [
+    'Execute and timely deliver innovative digital marketing campaigns.',
+    'Create promotional content for national campaigns.',
+    'Handle experience showcasing for national campaigns based on high-impact testimonials.',
+    'Build a quarterly digital roadmap for national attraction surges.',
+    'Update the B2C trackers on time.',
+    'Conduct member training and downscale functional knowledge to the team.',
+    'Delegate the monthly campaigns and review all content created by members.',
+    'Maintain a good team bond, and manage and track members.',
+    'Maintain good synergy with other B2C TLs, the B2B TL, and the B2C Manager.',
+    'Maintain synergy with PS Managers and other TLs and plan experience showcasing campaigns with them.',
+    'Maintain proper synergy with the B2C TL Digital Marketing (Internal) in executing campaigns and knowledge downscaling sessions.',
+    'Make sure member expectations are met often.',
+  ],
+  'ogv:B2C TL Digital Marketing (Internal)': [
+    'Execute innovative digital marketing campaigns for internal marketing.',
+    'Create promotional content for all types of campaigns and functional events.',
+    'Synergize with the B2C Outreach TL to organize physical promotional campaigns.',
+    'Create promotional materials to boost conversions.',
+    'Execute plans for strategic outreach of internal promotional campaigns.',
+    'Delegate the monthly campaigns and review all content created by members.',
+    'Update the B2C trackers on time.',
+    'Conduct member training and downscale functional knowledge to the team.',
+    'Maintain a good team bond, and manage and track members.',
+    'Maintain proper synergy with the B2C TL Digital Marketing (National) in executing campaigns and knowledge downscaling sessions.',
+    'Maintain good synergy with other B2C TLs, the B2B TL, the B2C Manager, the PS Manager, and other TLs.',
+    'Maintain strong synergy with the IR TLs to plan marketing campaigns based on weekly IR feedback.',
+    'Make sure member expectations are met often.',
+  ],
+  'ogv:B2C TL Physical Outreach': [
+    'Execute physical marketing campaigns with innovative marketing strategies.',
+    'Engage in product promotion through event marketing and member engagement.',
+    'Identify opportunities and maintain a proper timeline for physical campaigns.',
+    'Be responsible for all marketing materials used for physical campaigns.',
+    'Actively participate in market research and pitching.',
+    'Update the B2C trackers on time.',
+    'Conduct member training and downscale functional knowledge to the team.',
+    'Maintain a good team bond.',
+    'Maintain good synergy with other B2C TLs, the B2B TL, the B2C Manager, PS Managers, and other TLs.',
+    'Maintain synergy with CXP TLs to direct leads from physical campaigns.',
+    'Make sure member expectations are met often.',
+  ],
+  'ogv:B2B TL': [
+    'Identify potential EEs through market research.',
+    'Actively participate in EE raising and related documentation.',
+    'Actively participate in account management and the legalities process of EEs.',
+    'Oversee IG campaigns.',
+    'Coordinate with External Entities (EEs) and Initiative Groups (IGs).',
+    'Manage partnerships and ensure expectations are met.',
+    'Maintain and update a campaign calendar for IGs.',
+    'Update the B2B trackers on time.',
+    'Conduct member training and downscale functional knowledge to members.',
+    'Maintain good synergy with the B2C teams and the Manager.',
+    'Maintain synergy with oGV PS teams.',
+    'Maintain a good team bond.',
+    'Make sure member expectations are met often.',
+  ],
+}
+
 function toSlug(value: string): string {
   return value
     .normalize('NFKD')
@@ -120,6 +197,7 @@ export const positions: Position[] = currentPositions.flatMap(({ departmentId, p
     departmentId,
     positionId: existingPositionIds[`${departmentId}:${name}`] ?? `${departmentId}_${toSlug(name)}`,
     name,
+    jobDescription: jobDescriptions[`${departmentId}:${name}`],
   })),
 )
 

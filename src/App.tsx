@@ -24,7 +24,7 @@ const officeData: Record<string, Office[]> = {
     { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Team Leader'] },
   ],
   ogv: [
-    { id: 'b2b-b2c', label: 'oGV B2B & B2C', leader: 'Roneth', role: 'LCVP oGV B2B & B2C', motto: 'Answer the Call', flag: purpleOfficeFlag, positionNames: ['B2C Manager', 'B2B Team Leader', 'CXP Team Leader', 'IR Team Leader'] },
+    { id: 'b2b-b2c', label: 'oGV B2C & B2B', leader: 'Roneth', role: 'LCVP oGV B2C', motto: 'Answer the Call', flag: purpleOfficeFlag, positionNames: ['B2C & B2B Manager', 'B2C TL Digital Marketing (National)', 'B2C TL Digital Marketing (Internal)', 'B2C TL Physical Outreach', 'B2B TL'] },
     { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['Physical Outreach Team Leader', 'Digital Marketing Team Leader'] },
   ],
   igt: [
@@ -550,11 +550,13 @@ function FunctionPage({ department, position, scrollExiting, onNavigate }: {
         <ScrollCanvas className="function-scroll" layout="full" label={`${position.name} role details`} isExiting={scrollExiting}>
           <section className="function-role-content" aria-label={`Responsibilities and job description for ${position.name}`}>
             <h2>Your responsibilities as {position.name}</h2>
-            <div className="function-jd-placeholder" aria-label="Job description placeholder">
-              <p>Job description placeholder</p>
-              <span />
-              <span />
-              <span />
+            <div className="function-jd-placeholder" aria-label="Job description">
+              {position.jobDescription ? <ul>{position.jobDescription.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}</ul> : <>
+                <p>Job description placeholder</p>
+                <span />
+                <span />
+                <span />
+              </>}
             </div>
             <button className="function-apply-disabled" type="button" disabled>Apply</button>
           </section>
