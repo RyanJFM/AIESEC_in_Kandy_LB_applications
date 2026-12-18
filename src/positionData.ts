@@ -45,7 +45,7 @@ const currentPositions: DepartmentPositionList[] = [
   {
     departmentId: 'ogt',
     positions: [
-      'Campaign Manager', 'IR Manager', 'oGTe TL', 'oGTa TL',
+      'oGTe TL', 'oGTa TL',
       'oGTe Marketing Team Leader', 'oGTa Marketing Team Leader',
     ],
   },
@@ -107,7 +107,6 @@ const existingPositionIds: Record<string, string> = {
   'igt:VD Manager': 'igt_vd_specialist',
   'igt:B2B Team Leader (x3)': 'igt_b2b_team_leader',
   'igt:Matching Team Leader (x3)': 'igt_matching_team_leader',
-  'ogt:Campaign Manager': 'ogt_campaign_manager',
   'ogt:Digital Campaign TL': 'ogt_digital_campaign_tl',
   'ogt:oGTe TL': 'ogt_cr_tl_ogte',
   'ogt:oGTa TL': 'ogt_cr_tl_ogta',
@@ -552,28 +551,33 @@ function toSlug(value: string): string {
     .replace(/^_+|_+$/g, '')
 }
 
-function getPositionLabel(sourceName: string): { name: string; listingSuffix?: string } {
+function getPositionLabel(sourceName: string, departmentId: string): { name: string; listingSuffix?: string } {
+  const roleTitleOverrides: Record<string, string> = {
+    'ogt:oGTe Marketing Team Leader': 'oGTe TL',
+    'ogt:oGTa Marketing Team Leader': 'oGTa TL',
+  }
+
   const countMatch = sourceName.match(/^(.*)\s+\(x(\d+)(?: total)?\)$/i)
-  if (countMatch) return { name: countMatch[1], listingSuffix: `x${countMatch[2]}` }
+  if (countMatch) return { name: roleTitleOverrides[`${departmentId}:${sourceName}`] ?? countMatch[1], listingSuffix: `x${countMatch[2]}` }
 
   const bareCountMatch = sourceName.match(/^(.*)\s+x(\d+)$/i)
-  if (bareCountMatch) return { name: bareCountMatch[1], listingSuffix: `x${bareCountMatch[2]}` }
+  if (bareCountMatch) return { name: roleTitleOverrides[`${departmentId}:${sourceName}`] ?? bareCountMatch[1], listingSuffix: `x${bareCountMatch[2]}` }
 
   const memberMatch = sourceName.match(/^(.*)\s+\((\d+) members\)$/i)
-  if (memberMatch) return { name: memberMatch[1], listingSuffix: `${memberMatch[2]} members` }
+  if (memberMatch) return { name: roleTitleOverrides[`${departmentId}:${sourceName}`] ?? memberMatch[1], listingSuffix: `${memberMatch[2]} members` }
 
   const numberedMatch = sourceName.match(/^(.*)\s+\((\d{2})\)$/)
-  if (numberedMatch) return { name: numberedMatch[1], listingSuffix: `x${Number(numberedMatch[2])}` }
+  if (numberedMatch) return { name: roleTitleOverrides[`${departmentId}:${sourceName}`] ?? numberedMatch[1], listingSuffix: `x${Number(numberedMatch[2])}` }
 
   const teamMatch = sourceName.match(/^(.*)\s+\(Team 1 & Team 2\)$/)
-  if (teamMatch) return { name: teamMatch[1], listingSuffix: 'x2' }
+  if (teamMatch) return { name: roleTitleOverrides[`${departmentId}:${sourceName}`] ?? teamMatch[1], listingSuffix: 'x2' }
 
-  return { name: sourceName }
+  return { name: roleTitleOverrides[`${departmentId}:${sourceName}`] ?? sourceName }
 }
 
 export const positions: Position[] = currentPositions.flatMap(({ departmentId, positions: names }) =>
   names.map((sourceName) => {
-    const { name, listingSuffix } = getPositionLabel(sourceName)
+    const { name, listingSuffix } = getPositionLabel(sourceName, departmentId)
 
     return {
       departmentId,

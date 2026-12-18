@@ -32,7 +32,7 @@ const officeData: Record<string, Office[]> = {
     { id: 'mir', label: 'iGT M & IR', leader: 'Dilshini', role: 'LCVP iGT M & IR', motto: 'Bridge New Worlds', flag: goldOfficeFlag, positionNames: ['Matching Manager', 'Matching Team Leader (x3)', 'IR Manager', 'IR Team Leader (x2)'] },
   ],
   ogt: [
-    { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['Campaign Manager', 'oGTe Marketing Team Leader', 'oGTa Marketing Team Leader'] },
+    { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['oGTe Marketing Team Leader', 'oGTa Marketing Team Leader'] },
     { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['oGTe TL', 'oGTa TL'] },
   ],
 }
