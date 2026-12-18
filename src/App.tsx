@@ -19,7 +19,7 @@ const departments = [...frontOffice, ...backOffice]
 type Office = { id: string; label: string; leader: string; role: string; motto: string; flag: string; positionNames: string[] }
 const officeData: Record<string, Office[]> = {
   igv: [
-    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['Opportunity Expansion TL'] },
+    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['LCVP iGV B2B', 'Manager iGV B2B', 'Team Leader – Opportunity Expansion (Team 1 & Team 2)', 'Member – iGV B2B (x8 total)'] },
     { id: 'mir', label: 'iGV M & IR', leader: 'Dihan', role: 'LCVP iGV M & IR', motto: 'Bridge New Worlds', flag: purpleOfficeFlag, positionNames: ['iGV Marketing Team Leader (01)', 'Matching Manager (01)', 'IR Manager (01)', 'Matching Team Leader (02)', 'IR Team Leader (02)'] },
     { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Team Leader'] },
   ],

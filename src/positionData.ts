@@ -14,8 +14,10 @@ const currentPositions: DepartmentPositionList[] = [
   {
     departmentId: 'igv',
     positions: [
+      'LCVP iGV B2B', 'Manager iGV B2B',
+      'Team Leader – Opportunity Expansion (Team 1 & Team 2)', 'Member – iGV B2B (x8 total)',
       'iGV Marketing Team Leader (01)', 'Matching Manager (01)', 'IR Manager (01)',
-      'VD Team Leader', 'Opportunity Expansion TL', 'Matching Team Leader (02)', 'IR Team Leader (02)',
+      'VD Team Leader', 'Matching Team Leader (02)', 'IR Team Leader (02)',
     ],
   },
   {
@@ -96,7 +98,7 @@ const existingPositionIds: Record<string, string> = {
   'igv:Matching Manager (01)': 'igv_matching_manager',
   'igv:IR Manager (01)': 'igv_ir_manager',
   'igv:VD Team Leader': 'igv_vd_team_leader',
-  'igv:Opportunity Expansion TL': 'igv_opportunity_expansion_tl',
+  'igv:Team Leader – Opportunity Expansion (Team 1 & Team 2)': 'igv_opportunity_expansion_tl',
   'igv:Matching Team Leader (02)': 'igv_matching_team_leader',
   'igv:IR Team Leader (02)': 'igv_ir_team_leader',
   'ogv:B2C & B2B Manager': 'ogv_b2c_manager',
@@ -121,6 +123,27 @@ const existingPositionIds: Record<string, string> = {
 }
 
 const jobDescriptions: Record<string, string[]> = {
+  'igv:LCVP iGV B2B': [
+    'Set the vision and strategy for iGV B2B.',
+    'Lead and manage the iGV B2B Manager.',
+    'Ensure target achievement and sustainable growth.',
+    'Represent iGV B2B in key discussions.',
+  ],
+  'igv:Manager iGV B2B': [
+    'Implement the strategy and drive execution.',
+    'Oversee both teams and monitor performance.',
+    'Support and develop the Team Leaders.',
+  ],
+  'igv:Team Leader – Opportunity Expansion (Team 1 & Team 2)': [
+    'Lead and guide four members.',
+    'Plan and achieve team targets.',
+    'Drive outreach and partnership development.',
+  ],
+  'igv:Member – iGV B2B (x8 total)': [
+    'Identify and approach potential organizations.',
+    'Support team goals and contribute to targets.',
+    'Build strong partnerships for AIESEC.',
+  ],
   'tm:TM Manager': [
     'Oversee and coordinate all four branches of the Talent Management function.',
     'Ensure all TLs align with the overall TM direction, goals, and strategies.',
