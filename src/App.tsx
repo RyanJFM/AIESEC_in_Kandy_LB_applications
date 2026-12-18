@@ -19,21 +19,21 @@ const departments = [...frontOffice, ...backOffice]
 type Office = { id: string; label: string; leader: string; role: string; motto: string; flag: string; positionNames: string[] }
 const officeData: Record<string, Office[]> = {
   igv: [
-    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['Matching Manager', 'Opportunity Expansion TL', 'Matching Team Leader'] },
-    { id: 'mir', label: 'iGV M & IR', leader: 'Dihan', role: 'LCVP iGV M & IR', motto: 'Bridge New Worlds', flag: purpleOfficeFlag, positionNames: ['IR Manager', 'IR Team Leader'] },
+    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['Opportunity Expansion TL'] },
+    { id: 'mir', label: 'iGV M & IR', leader: 'Dihan', role: 'LCVP iGV M & IR', motto: 'Bridge New Worlds', flag: purpleOfficeFlag, positionNames: ['iGV Marketing Team Leader (01)', 'Matching Manager (01)', 'IR Manager (01)', 'Matching Team Leader (02)', 'IR Team Leader (02)'] },
     { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Team Leader'] },
   ],
   ogv: [
     { id: 'b2b-b2c', label: 'oGV B2C & B2B', leader: 'Roneth', role: 'LCVP oGV B2C', motto: 'Answer the Call', flag: purpleOfficeFlag, positionNames: ['B2C & B2B Manager', 'B2C TL Digital Marketing (National)', 'B2C TL Digital Marketing (Internal)', 'B2C TL Physical Outreach', 'B2B TL'] },
-    { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['Physical Outreach Team Leader', 'Digital Marketing Team Leader'] },
+    { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['PS Manager', 'CXP Team Leader (x2)', 'CXP Member (x6 total)', 'IR Team Leader (x2)', 'IR Member (x4 total)'] },
   ],
   igt: [
-    { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hinduijah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Specialist', 'B2B Team Leader'] },
-    { id: 'mir', label: 'iGT M & IR', leader: 'Dilshini', role: 'LCVP iGT M & IR', motto: 'Bridge New Worlds', flag: goldOfficeFlag, positionNames: ['Matching Manager', 'IR Manager', 'Matching Team Leader'] },
+    { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hinduijah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Manager', 'B2B Team Leader (x3)'] },
+    { id: 'mir', label: 'iGT M & IR', leader: 'Dilshini', role: 'LCVP iGT M & IR', motto: 'Bridge New Worlds', flag: goldOfficeFlag, positionNames: ['Matching Manager', 'Matching Team Leader (x3)', 'IR Manager', 'IR Team Leader (x2)'] },
   ],
   ogt: [
-    { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['Campaign Manager', 'CR Team Leader (oGTe)', 'CR Team Leader (oGTa)'] },
-    { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['Digital Campaign TL', 'Physical Campaign TL'] },
+    { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['Campaign Manager', 'oGTe Marketing Team Leader', 'oGTe Marketing Member (x4)', 'oGTa Marketing Team Leader', 'oGTa Marketing Member (x4)'] },
+    { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['oGTe TL', 'oGTa TL', 'IR Calls Member', 'Opportunity Finding Member', 'Customer Relations Member (x2)', 'oGTa IR Calls Member', 'oGTa Opportunity Finding Member', 'oGTa Customer Relations Member (x2)'] },
   ],
 }
 const letterArtwork = [backOfLetterArtwork, frontOfLetterArtwork, openedLetterArtwork]
