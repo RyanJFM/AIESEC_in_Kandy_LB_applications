@@ -2,6 +2,8 @@ export type Position = {
   departmentId: string
   positionId: string
   name: string
+  sourceName: string
+  listingSuffix?: string
   jobDescription?: string[]
 }
 
@@ -61,7 +63,7 @@ const currentPositions: DepartmentPositionList[] = [
   },
   {
     departmentId: 'fnl',
-    positions: ['Finance Specialist'],
+    positions: ['Finance Specialist x2'],
   },
   {
     departmentId: 'bd',
@@ -117,6 +119,7 @@ const existingPositionIds: Record<string, string> = {
   'prim:Internal IR TL': 'prim_internal_ir_tl',
   'prim:External IR TL': 'prim_external_ir_tl',
   'prim:Media Presenter': 'prim_media_presenter',
+  'fnl:Finance Specialist x2': 'fnl_finance_specialist',
 }
 
 const jobDescriptions: Record<string, string[]> = {
@@ -204,7 +207,7 @@ const jobDescriptions: Record<string, string[]> = {
     'Coordinate with other functions and keep information updated.',
     'Maintain a Google Drive of important PR documents and resources.',
   ],
-  'fnl:Finance Specialist': [
+  'fnl:Finance Specialist x2': [
     'Assist the LCVP Finance in preparing product internal budgets and finance reports.',
     'Assist the LCVP Finance in recording monthly revenues and expenses.',
     'Maintain finance trackers by collecting invoices and other proof documents.',
@@ -595,15 +598,37 @@ function toSlug(value: string): string {
     .replace(/^_+|_+$/g, '')
 }
 
+function getPositionLabel(sourceName: string): { name: string; listingSuffix?: string } {
+  const countMatch = sourceName.match(/^(.*)\s+\(x(\d+)(?: total)?\)$/i)
+  if (countMatch) return { name: countMatch[1], listingSuffix: `x${countMatch[2]}` }
+
+  const memberMatch = sourceName.match(/^(.*)\s+\((\d+) members\)$/i)
+  if (memberMatch) return { name: memberMatch[1], listingSuffix: `${memberMatch[2]} members` }
+
+  const numberedMatch = sourceName.match(/^(.*)\s+\((\d{2})\)$/)
+  if (numberedMatch) return { name: numberedMatch[1], listingSuffix: `x${Number(numberedMatch[2])}` }
+
+  const teamMatch = sourceName.match(/^(.*)\s+\(Team 1 & Team 2\)$/)
+  if (teamMatch) return { name: teamMatch[1], listingSuffix: 'x2' }
+
+  return { name: sourceName }
+}
+
 export const positions: Position[] = currentPositions.flatMap(({ departmentId, positions: names }) =>
-  names.map((name) => ({
-    departmentId,
-    positionId: existingPositionIds[`${departmentId}:${name}`] ?? `${departmentId}_${toSlug(name)}`,
-    name,
-    jobDescription: departmentId === 'tm'
-      ? [...(jobDescriptions[`${departmentId}:${name}`] ?? []), ...tmGeneralJobDescription]
-      : jobDescriptions[`${departmentId}:${name}`],
-  })),
+  names.map((sourceName) => {
+    const { name, listingSuffix } = getPositionLabel(sourceName)
+
+    return {
+      departmentId,
+      positionId: existingPositionIds[`${departmentId}:${sourceName}`] ?? `${departmentId}_${toSlug(sourceName)}`,
+      name,
+      sourceName,
+      listingSuffix,
+      jobDescription: departmentId === 'tm'
+        ? [...(jobDescriptions[`${departmentId}:${sourceName}`] ?? []), ...tmGeneralJobDescription]
+        : jobDescriptions[`${departmentId}:${sourceName}`],
+    }
+  }),
 )
 
 export function getDepartmentPositions(departmentId: string): Position[] {

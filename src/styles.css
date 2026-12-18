@@ -657,9 +657,14 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
 }
 .scroll-position-row h2 {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35em;
   font: 600 clamp(.68rem, .95vw, .96rem)/1.12 Georgia, 'Times New Roman', serif;
   overflow-wrap: anywhere;
 }
+.scroll-position-count { color: #8d622d; font-size: .85em; font-weight: 700; white-space: nowrap; }
 .scroll-position-apply {
   flex: 0 0 auto;
   display: inline-flex;

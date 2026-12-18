@@ -499,7 +499,7 @@ function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
           <section className="scroll-role-list" aria-label={`${department.name} positions`}>
             {departmentPositions.map((position) => (
               <article className="scroll-position-row" key={position.positionId}>
-                <h2>{position.name}</h2>
+                <h2>{position.name}{position.listingSuffix && <span className="scroll-position-count">{position.listingSuffix}</span>}</h2>
                 <button className="scroll-position-apply" type="button" data-position-id={position.positionId} onClick={() => onApply(position)}>
                   Apply <span aria-hidden="true">›</span>
                 </button>
@@ -513,14 +513,14 @@ function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
 }
 
 function OfficePage({ department, office, onApply, scrollExiting, onNavigate }: { department: Department; office: Office; onApply: (position: Position) => void; scrollExiting: boolean; onNavigate: (destination: CourtNavDestination) => void }) {
-  const positions = getDepartmentPositions(department.id).filter((position) => office.positionNames.includes(position.name))
+  const positions = getDepartmentPositions(department.id).filter((position) => office.positionNames.includes(position.sourceName))
   return <main className="department-detail screen-enter" data-department-id={department.id}>
     <CourtNavigation onNavigate={onNavigate} />
     <div className="department-scroll-layout">
       <header className="department-detail-heading"><p className="eyebrow">{office.role} · LEADERSHIP BODY 27.28</p><h1>{office.label} roles</h1></header>
       <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={office.leader} lcvpRole={office.role}>
         <section className="scroll-role-list" aria-label={`${office.label} positions`}>
-          {positions.map((position) => <article className="scroll-position-row" key={position.positionId}><h2>{position.name}</h2><button className="scroll-position-apply" type="button" onClick={() => onApply(position)}>Apply <span aria-hidden="true">›</span></button></article>)}
+          {positions.map((position) => <article className="scroll-position-row" key={position.positionId}><h2>{position.name}{position.listingSuffix && <span className="scroll-position-count">{position.listingSuffix}</span>}</h2><button className="scroll-position-apply" type="button" onClick={() => onApply(position)}>Apply <span aria-hidden="true">›</span></button></article>)}
         </section>
       </ScrollCanvas>
     </div>
