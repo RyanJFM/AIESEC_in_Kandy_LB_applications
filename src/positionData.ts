@@ -61,7 +61,7 @@ const currentPositions: DepartmentPositionList[] = [
   },
   {
     departmentId: 'fnl',
-    positions: ['Finance Specialist x2'],
+    positions: ['Finance Specialist'],
   },
   {
     departmentId: 'bd',
@@ -204,7 +204,7 @@ const jobDescriptions: Record<string, string[]> = {
     'Coordinate with other functions and keep information updated.',
     'Maintain a Google Drive of important PR documents and resources.',
   ],
-  'fnl:Finance Specialist x2': [
+  'fnl:Finance Specialist': [
     'Assist the LCVP Finance in preparing product internal budgets and finance reports.',
     'Assist the LCVP Finance in recording monthly revenues and expenses.',
     'Maintain finance trackers by collecting invoices and other proof documents.',
