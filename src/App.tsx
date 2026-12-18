@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import landingArtwork from '../media/landing_page/landing_page.jpeg'
-import backOfLetterArtwork from '../media/letter/back_of_letter.webp'
 import frontOfLetterArtwork from '../media/letter/front_of_letter.webp'
+import secondFrontOfLetterArtwork from '../media/letter/front_of_letter_2.webp'
 import openedLetterArtwork from '../media/letter/opened_letter.webp'
 import navigationArtwork from '../media/navigation_bar/navigation_bar_clean.webp'
 import fullyScrolledArtwork from '../media/background/fully_scrolled.webp'
@@ -36,7 +36,7 @@ const officeData: Record<string, Office[]> = {
     { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['oGTe TL', 'oGTa TL', 'IR Calls Member', 'Opportunity Finding Member', 'Customer Relations Member (x2)', 'oGTa IR Calls Member', 'oGTa Opportunity Finding Member', 'oGTa Customer Relations Member (x2)'] },
   ],
 }
-const letterArtwork = [backOfLetterArtwork, frontOfLetterArtwork, openedLetterArtwork]
+const letterArtwork = [frontOfLetterArtwork, secondFrontOfLetterArtwork, openedLetterArtwork]
 
 function preloadImage(source: string): Promise<void> {
   return new Promise((resolve) => {
@@ -227,8 +227,8 @@ function LandingPage({ onApply, onNavigate }: { onApply: () => void; onNavigate:
               if (letterPhase === 'flipping' && event.animationName === 'letter-flip-to-front') setLetterPhase('gliding')
             }}
           >
-            <img className="landing-letter-face landing-letter-face--back" src={letterImagesReady ? backOfLetterArtwork : undefined} alt="" />
-            <img className="landing-letter-face landing-letter-face--front" src={letterImagesReady ? frontOfLetterArtwork : undefined} alt="" />
+            <img className="landing-letter-face landing-letter-face--back" src={letterImagesReady ? frontOfLetterArtwork : undefined} alt="" />
+            <img className="landing-letter-face landing-letter-face--front" src={letterImagesReady ? secondFrontOfLetterArtwork : undefined} alt="" />
           </span>
           <img className="landing-letter-opened" src={letterImagesReady ? openedLetterArtwork : undefined} alt="" />
         </button>
