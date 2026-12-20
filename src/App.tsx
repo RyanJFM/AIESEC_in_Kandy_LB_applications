@@ -12,14 +12,47 @@ import scrollStart3Artwork from '../media/background/scroll_start_3.webp'
 import orangeOfficeFlag from '../media/flags/office_flag_orange.webp'
 import goldOfficeFlag from '../media/flags/office_flag_gold.webp'
 import purpleOfficeFlag from '../media/flags/office_flag_purple.webp'
+import apurwaPhoto from '../media/member_images_new/Apurwa.webp'
+import dihanPhoto from '../media/member_images_new/Dihan.webp'
+import dilshiniPhoto from '../media/member_images_new/Dilshini.webp'
+import dinujaPhoto from '../media/member_images_new/Dinuja.webp'
+import hansaniPhoto from '../media/member_images_new/Hansani.webp'
+import hindujjahPhoto from '../media/member_images_new/Hindujjah.webp'
+import imarahPhoto from '../media/member_images_new/Imarah.webp'
+import isuruPhoto from '../media/member_images_new/Isuru.webp'
+import kavishkaPhoto from '../media/member_images_new/Kavishka.webp'
+import lcpPhoto from '../media/member_images_new/LCP.webp'
+import nethmiPhoto from '../media/member_images_new/Nethmi.webp'
+import ronethPhoto from '../media/member_images_new/Roneth.webp'
+import rusdiPhoto from '../media/member_images_new/Rusdi.webp'
+import ryanPhoto from '../media/member_images_new/Ryan.webp'
+import tanyaPhoto from '../media/member_images_new/Tanya.webp'
+import thaniyaPhoto from '../media/member_images_new/Thaniya.webp'
 import { backOffice, frontOffice, type Department } from './departmentData'
 import { getDepartmentPositions, getPosition, type Position } from './positionData'
 
 const departments = [...frontOffice, ...backOffice]
+const leaderImages: Record<string, string> = {
+  Apurwa: apurwaPhoto,
+  Dihan: dihanPhoto,
+  Dilshini: dilshiniPhoto,
+  Dinuja: dinujaPhoto,
+  Hansani: hansaniPhoto,
+  Hindujjah: hindujjahPhoto,
+  Imarah: imarahPhoto,
+  Isuru: isuruPhoto,
+  Kavishka: kavishkaPhoto,
+  Nethmi: nethmiPhoto,
+  Roneth: ronethPhoto,
+  Rusdi: rusdiPhoto,
+  Ryan: ryanPhoto,
+  Tanya: tanyaPhoto,
+  Thaniya: thaniyaPhoto,
+}
 type Office = { id: string; label: string; leader: string; role: string; motto: string; flag: string; positionNames: string[] }
 const officeData: Record<string, Office[]> = {
   igv: [
-    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['LCVP iGV B2B', 'Manager iGV B2B', 'Team Leader – Opportunity Expansion (Team 1 & Team 2)'] },
+    { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['Manager iGV B2B', 'Team Leader – Opportunity Expansion (Team 1 & Team 2)'] },
     { id: 'mir', label: 'iGV M & IR', leader: 'Dihan', role: 'LCVP iGV M & IR', motto: 'Bridge New Worlds', flag: purpleOfficeFlag, positionNames: ['iGV Marketing Team Leader (01)', 'Matching Manager (01)', 'IR Manager (01)', 'Matching Team Leader (02)', 'IR Team Leader (02)'] },
     { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Team Leader'] },
   ],
@@ -28,7 +61,7 @@ const officeData: Record<string, Office[]> = {
     { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['PS Manager', 'CXP Team Leader (x2)', 'IR Team Leader (x2)'] },
   ],
   igt: [
-    { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hinduijah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Manager', 'B2B Team Leader (x3)'] },
+    { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hindujjah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Manager', 'B2B Team Leader (x3)'] },
     { id: 'mir', label: 'iGT M & IR', leader: 'Dilshini', role: 'LCVP iGT M & IR', motto: 'Bridge New Worlds', flag: goldOfficeFlag, positionNames: ['Matching Manager', 'Matching Team Leader (x3)', 'IR Manager', 'IR Team Leader (x2)'] },
   ],
   ogt: [
@@ -329,7 +362,9 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
         {isSplit ? <>
           <section className="scroll-lcvp-side" aria-label="LCVP profile placeholders">
             <h2>Meet the LCVP</h2>
-            <div className="lcvp-photo-placeholder" aria-label="LCVP photo placeholder" />
+            <div className="lcvp-photo-placeholder" aria-label={`${lcvpName} portrait`}>
+              {leaderImages[lcvpName] && <img src={leaderImages[lcvpName]} alt={lcvpName} />}
+            </div>
             <p className="lcvp-name-placeholder">{lcvpName}</p>
             <p className="lcvp-quote-placeholder">{lcvpRole}</p>
           </section>
@@ -354,7 +389,7 @@ function DepartmentCard({ department, index, onSelect }: { department: Departmen
         <span>{department.name}</span>
       </div>
       <div className="card-nameplate card-nameplate--title">
-        <span>{department.subtitle}</span>
+        <span>{department.id === 'prim' ? <>Public relations &<br className="desktop-line-break" />Information Management</> : department.subtitle}</span>
       </div>
     </button>
   )
@@ -386,35 +421,34 @@ function DepartmentSelection({ onSelectDepartment, onNavigate }: { onSelectDepar
   )
 }
 
-type LeaderProfile = { name: string; role: string }
+type LeaderProfile = { name: string; role: string; image?: string }
 
 const frontOfficeLeaders: LeaderProfile[] = [
-  { name: 'Imarah', role: 'LCVP iGV B2B' },
-  { name: 'Dihan', role: 'LCVP iGV M & IR' },
-  { name: 'Isuru', role: 'LCVP iGV VD' },
-  { name: 'Roneth', role: 'LCVP oGV B2B & B2C' },
-  { name: 'Nethmi', role: 'LCVP oGV PS' },
-  { name: 'Hinduijah', role: 'LCVP iGT B2B & VD' },
-  { name: 'Dilshini', role: 'LCVP iGT M & IR' },
-  { name: 'Dinuja', role: 'LCVP oGT B2B & B2C' },
-  { name: 'Tanya', role: 'LCVP oGT PS' },
+  { name: 'Imarah', role: 'LCVP iGV B2B', image: imarahPhoto },
+  { name: 'Dihan', role: 'LCVP iGV M & IR', image: dihanPhoto },
+  { name: 'Isuru', role: 'LCVP iGV VD', image: isuruPhoto },
+  { name: 'Roneth', role: 'LCVP oGV B2B & B2C', image: ronethPhoto },
+  { name: 'Nethmi', role: 'LCVP oGV PS', image: nethmiPhoto },
+  { name: 'Hindujjah', role: 'LCVP iGT B2B & VD', image: hindujjahPhoto },
+  { name: 'Dilshini', role: 'LCVP iGT M & IR', image: dilshiniPhoto },
+  { name: 'Dinuja', role: 'LCVP oGT B2B & B2C', image: dinujaPhoto },
+  { name: 'Tanya', role: 'LCVP oGT PS', image: tanyaPhoto },
 ]
 
 const backOfficeLeaders: LeaderProfile[] = [
-  { name: 'Apurwa', role: 'LCVP FnL' },
-  { name: 'Kavishka', role: 'LCVP TM' },
-  { name: 'Thaniya', role: 'LCVP EM' },
-  { name: 'Rusdi', role: 'LCVP BD' },
-  { name: 'Hansani', role: 'LCVP MKT' },
-  { name: 'Ryan', role: 'LCVP PR & IM' },
+  { name: 'Apurwa', role: 'LCVP FnL', image: apurwaPhoto },
+  { name: 'Kavishka', role: 'LCVP TM', image: kavishkaPhoto },
+  { name: 'Thaniya', role: 'LCVP EM', image: thaniyaPhoto },
+  { name: 'Rusdi', role: 'LCVP BD', image: rusdiPhoto },
+  { name: 'Hansani', role: 'LCVP MKT', image: hansaniPhoto },
+  { name: 'Ryan', role: 'LCVP PR & IM', image: ryanPhoto },
 ]
 
 function LeaderCard({ leader, index, featured = false }: { leader: LeaderProfile; index: number; featured?: boolean }) {
   return (
     <article className={`leader-card${featured ? ' leader-card--featured' : ''}`} style={{ '--card-index': index } as CSSProperties}>
-      <div className="leader-photo-placeholder" aria-label="Portrait placeholder">
-        <span aria-hidden="true">✦</span>
-        <small>Portrait coming soon</small>
+      <div className={`leader-photo-placeholder${leader.name === 'Hindujjah' || leader.name === 'Thaniya' ? ' leader-photo-placeholder--fill' : ''}`} aria-label={`${leader.name} portrait`}>
+        {leader.image ? <img src={leader.image} alt={leader.name} /> : <><span aria-hidden="true">✦</span><small>Portrait coming soon</small></>}
       </div>
       <div className="leader-card-caption">
         <h3>{leader.name}</h3>
@@ -436,7 +470,7 @@ function MeetLBPage({ onNavigate }: { onNavigate: (destination: CourtNavDestinat
       <section className="lcp-section" aria-labelledby="lcp-heading">
         <SectionHeading><span id="lcp-heading">Local Committee President</span></SectionHeading>
         <div className="lcp-card-wrap">
-          <LeaderCard leader={{ name: 'LCP', role: 'Local Committee President' }} index={0} featured />
+          <LeaderCard leader={{ name: 'LCP', role: 'Local Committee President', image: lcpPhoto }} index={0} featured />
         </div>
       </section>
       <section className="leader-section" aria-labelledby="front-leaders-heading">
