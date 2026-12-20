@@ -21,7 +21,7 @@ import hindujjahPhoto from '../media/member_images_new/Hindujjah.webp'
 import imarahPhoto from '../media/member_images_new/Imarah.webp'
 import isuruPhoto from '../media/member_images_new/Isuru.webp'
 import kavishkaPhoto from '../media/member_images_new/Kavishka.webp'
-import lcpPhoto from '../media/member_images_new/LCP.webp'
+import lcpPhoto from '../media/member_images_new/LCP2.webp'
 import nethmiPhoto from '../media/member_images_new/Nethmi.webp'
 import ronethPhoto from '../media/member_images_new/Roneth.webp'
 import rusdiPhoto from '../media/member_images_new/Rusdi.webp'
@@ -470,7 +470,7 @@ function MeetLBPage({ onNavigate }: { onNavigate: (destination: CourtNavDestinat
       <section className="lcp-section" aria-labelledby="lcp-heading">
         <SectionHeading><span id="lcp-heading">Local Committee President</span></SectionHeading>
         <div className="lcp-card-wrap">
-          <LeaderCard leader={{ name: 'LCP', role: 'Local Committee President', image: lcpPhoto }} index={0} featured />
+          <LeaderCard leader={{ name: 'Thushanth Sivashanthan', role: 'Local Committee President', image: lcpPhoto }} index={0} featured />
         </div>
       </section>
       <section className="leader-section" aria-labelledby="front-leaders-heading">
