@@ -28,10 +28,42 @@ import rusdiPhoto from '../media/member_images_new/Rusdi.webp'
 import ryanPhoto from '../media/member_images_new/Ryan.webp'
 import tanyaPhoto from '../media/member_images_new/Tanya.webp'
 import thaniyaPhoto from '../media/member_images_new/Thaniya.webp'
+import bdTeamStructure from '../media/team_structure/BD.webp'
+import emTeamStructure from '../media/team_structure/EM.webp'
+import fnlTeamStructure from '../media/team_structure/FnL.webp'
+import marketingTeamStructure from '../media/team_structure/Marketing.webp'
+import ogtB2cTeamStructure from '../media/team_structure/OGT B2C.webp'
+import ogtPsTeamStructure from '../media/team_structure/OGT PS.webp'
+import ogvPsTeamStructure from '../media/team_structure/OGV PS.webp'
+import prImTeamStructure from '../media/team_structure/PR&IM.webp'
+import tmTeamStructure from '../media/team_structure/TM.webp'
+import igtB2bVdTeamStructure from '../media/team_structure/iGT B2B&VD.webp'
+import igtMatchingIrTeamStructure from '../media/team_structure/iGT Matching&IR.webp'
+import igvB2bTeamStructure from '../media/team_structure/iGV B2B.webp'
+import igvVdTeamStructure from '../media/team_structure/iGV VD.webp'
+import igvMatchingIrTeamStructure from '../media/team_structure/iGV matching&IR.webp'
+import ogvB2cB2bTeamStructure from '../media/team_structure/oGV B2C & B2B.webp'
 import { backOffice, frontOffice, type Department } from './departmentData'
 import { getDepartmentPositions, getPosition, type Position } from './positionData'
 
 const departments = [...frontOffice, ...backOffice]
+const teamStructureImages: Record<string, string> = {
+  'igv:b2b': igvB2bTeamStructure,
+  'igv:mir': igvMatchingIrTeamStructure,
+  'igv:vd': igvVdTeamStructure,
+  'ogv:b2b-b2c': ogvB2cB2bTeamStructure,
+  'ogv:ps': ogvPsTeamStructure,
+  'igt:b2b-vd': igtB2bVdTeamStructure,
+  'igt:mir': igtMatchingIrTeamStructure,
+  'ogt:b2b-b2c': ogtB2cTeamStructure,
+  'ogt:ps': ogtPsTeamStructure,
+  tm: tmTeamStructure,
+  fnl: fnlTeamStructure,
+  bd: bdTeamStructure,
+  em: emTeamStructure,
+  prim: prImTeamStructure,
+  mkt: marketingTeamStructure,
+}
 const leaderImages: Record<string, string> = {
   Apurwa: apurwaPhoto,
   Dihan: dihanPhoto,
@@ -54,7 +86,7 @@ const officeData: Record<string, Office[]> = {
   igv: [
     { id: 'b2b', label: 'iGV B2B', leader: 'Imarah', role: 'LCVP iGV B2B', motto: 'Forge the Match', flag: orangeOfficeFlag, positionNames: ['Manager iGV B2B', 'Team Leader – Opportunity Expansion (Team 1 & Team 2)'] },
     { id: 'mir', label: 'iGV M & IR', leader: 'Dihan', role: 'LCVP iGV M & IR', motto: 'Bridge New Worlds', flag: purpleOfficeFlag, positionNames: ['iGV Marketing Team Leader (01)', 'Matching Manager (01)', 'IR Manager (01)', 'Matching Team Leader (02)', 'IR Team Leader (02)'] },
-    { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Team Leader'] },
+    { id: 'vd', label: 'iGV VD', leader: 'Isuru', role: 'LCVP iGV VD', motto: 'Guard the Journey', flag: goldOfficeFlag, positionNames: ['VD Manager', 'EP Experience TL', 'Project Delivery TL', 'Host Family & Partner TL', 'IM & Logistics Specialist'] },
   ],
   ogv: [
     { id: 'b2b-b2c', label: 'oGV B2C & B2B', leader: 'Roneth', role: 'LCVP oGV B2C', motto: 'Answer the Call', flag: purpleOfficeFlag, positionNames: ['B2C & B2B Manager', 'B2C TL Digital Marketing (National)', 'B2C TL Digital Marketing (Internal)', 'B2C TL Physical Outreach', 'B2B TL'] },
@@ -280,7 +312,7 @@ function SectionHeading({ children }: { children: ReactNode }) {
   )
 }
 
-function ScrollCanvas({ className = '', children, isExiting = false, layout = 'split', label, hideArtwork = false, lcvpName = 'LCVP name', lcvpRole = 'LCVP quote' }: {
+function ScrollCanvas({ className = '', children, isExiting = false, layout = 'split', label, hideArtwork = false, lcvpName = 'LCVP name', teamStructureImage }: {
   className?: string
   children?: ReactNode
   isExiting?: boolean
@@ -288,7 +320,7 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
   label?: string
   hideArtwork?: boolean
   lcvpName?: string
-  lcvpRole?: string
+  teamStructureImage?: string
 }) {
   const hasContent = Boolean(children)
   const isSplit = hasContent && layout === 'split'
@@ -360,13 +392,15 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
       {!hideArtwork && <img className="scroll-artwork" src={frames[frame]} alt="" aria-hidden="true" />}
       <div className={`scroll-content${isSplit ? ' scroll-content--split' : ''}${hasContent && layout === 'full' ? ' scroll-content--full' : ''}${isOpen ? ' scroll-content--visible' : ''}`} aria-hidden={!isOpen || !hasContent}>
         {isSplit ? <>
-          <section className="scroll-lcvp-side" aria-label="LCVP profile placeholders">
-            <h2>Meet the LCVP</h2>
+          <section className="scroll-lcvp-side" aria-label="LCVP profile">
             <div className="lcvp-photo-placeholder" aria-label={`${lcvpName} portrait`}>
               {leaderImages[lcvpName] && <img src={leaderImages[lcvpName]} alt={lcvpName} />}
             </div>
-            <p className="lcvp-name-placeholder">{lcvpName}</p>
-            <p className="lcvp-quote-placeholder">{lcvpRole}</p>
+            <div className="lcvp-identity">
+              <h2>Meet the LCVP</h2>
+              <p className="lcvp-name-placeholder">{lcvpName}</p>
+            </div>
+            {teamStructureImage && <img className="lcvp-team-structure-image" src={teamStructureImage} alt="Team structure" loading="lazy" decoding="async" />}
           </section>
           <div className="scroll-role-side">{children}</div>
         </> : hasContent ? children : null}
@@ -529,7 +563,7 @@ function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
           <p className="eyebrow">{department.name} · LEADERSHIP BODY 27.28</p>
           <h1>{department.subtitle}</h1>
         </header>
-        <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={leaderName} lcvpRole={`LCVP ${department.name}`}>
+        <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={leaderName} teamStructureImage={teamStructureImages[department.id]}>
           <section className="scroll-role-list" aria-label={`${department.name} positions`}>
             {departmentPositions.map((position) => (
               <article className="scroll-position-row" key={position.positionId}>
@@ -552,7 +586,7 @@ function OfficePage({ department, office, onApply, scrollExiting, onNavigate }: 
     <CourtNavigation onNavigate={onNavigate} />
     <div className="department-scroll-layout">
       <header className="department-detail-heading"><p className="eyebrow">{office.role} · LEADERSHIP BODY 27.28</p><h1>{office.label} roles</h1></header>
-      <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={office.leader} lcvpRole={office.role}>
+      <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={office.leader} teamStructureImage={teamStructureImages[`${department.id}:${office.id}`]}>
         <section className="scroll-role-list" aria-label={`${office.label} positions`}>
           {positions.map((position) => <article className="scroll-position-row" key={position.positionId}><h2>{position.name}{position.listingSuffix && <span className="scroll-position-count">{position.listingSuffix}</span>}</h2><button className="scroll-position-apply" type="button" onClick={() => onApply(position)}>Apply <span aria-hidden="true">›</span></button></article>)}
         </section>
