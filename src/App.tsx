@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import landingArtwork from '../media/landing_page/landing_page.jpeg'
+import landingArtwork from '../media/landing_page/landing_page2.jpeg'
 import frontOfLetterArtwork from '../media/letter/front_of_letter.webp'
 import secondFrontOfLetterArtwork from '../media/letter/front_of_letter_2.webp'
 import openedLetterArtwork from '../media/letter/opened_letter.webp'
@@ -82,7 +82,7 @@ const leaderImages: Record<string, string> = {
   Thaniya: thaniyaPhoto,
 }
 const lcvpQuotes: Record<string, string> = {
-  Apurwa: 'Securing the sustainable growth.',
+  Apurwa: 'join the team to secure the sustainable growth of AIESEC in Kandy',
   Kavishka: 'You don’t need to figure out a thousand steps ahead. You just need the courage to say YES to the next one.',
   Thaniya: 'I hope you come with the courage to grow, the passion to empower, and the willingness to make a difference. Let’s make expansion more than growth; let’s make it a story of people, possibilities, and impact.',
   Rusdi: 'Behind every powerful partnership, there’s a superhero making it happen. We are the BD Superheroes!',

@@ -23,7 +23,7 @@ export const backOffice: Department[] = [
 ]
 import igvImage from '../media/functions/IGV.webp'
 import ogvImage from '../media/functions/OGV.webp'
-import igtImage from '../media/functions/IGT.webp'
+import igtImage from '../media/functions/IGT2.jpeg'
 import ogtImage from '../media/functions/OGT.webp'
 import tmImage from '../media/functions/TM.webp'
 import fnlImage from '../media/functions/FnL.webp'
