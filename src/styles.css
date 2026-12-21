@@ -836,7 +836,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
 }
 .function-jd-placeholder span:nth-of-type(2) { width: 78%; }
 .function-jd-placeholder span:nth-of-type(3) { width: 61%; }
-.function-apply-disabled {
+.function-apply-button {
   align-self: flex-end;
   min-width: 132px;
   min-height: 44px;
@@ -848,9 +848,10 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  opacity: .62;
-  cursor: not-allowed;
+  cursor: pointer;
 }
+.function-apply-button:hover { filter: brightness(1.08); }
+.function-apply-button:active { transform: translateY(1px); }
 .route-error { margin: 30vh auto; color: #f8ecd4; text-align: center; }
 @keyframes scroll-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 
@@ -886,7 +887,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   .function-role-content h2 { font-size: clamp(.9rem, 4vw, 1.2rem); }
   .function-jd-placeholder { min-height: 120px; gap: 11px; padding: 12px; }
   .function-jd-placeholder p { font-size: .8rem; }
-  .function-apply-disabled { min-height: 40px; min-width: 116px; }
+  .function-apply-button { min-height: 40px; min-width: 116px; }
   .department-detail .department-scroll {
     width: min(100%, 560px);
     margin-bottom: 24px;

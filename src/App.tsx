@@ -595,11 +595,12 @@ function OfficePage({ department, office, onApply, scrollExiting, onNavigate }: 
   </main>
 }
 
-function FunctionPage({ department, position, scrollExiting, onNavigate }: {
+function FunctionPage({ department, position, scrollExiting, onNavigate, onApply }: {
   department: Department
   position: Position
   scrollExiting: boolean
   onNavigate: (destination: CourtNavDestination) => void
+  onApply: () => void
 }) {
   return (
     <main
@@ -626,7 +627,7 @@ function FunctionPage({ department, position, scrollExiting, onNavigate }: {
                 <span />
               </>}
             </div>
-            <button className="function-apply-disabled" type="button" disabled>Apply</button>
+            <button className="function-apply-button" type="button" onClick={onApply}>Apply</button>
           </section>
         </ScrollCanvas>
       </div>
@@ -688,7 +689,20 @@ export default function App() {
     if (office) return <OfficePage department={department} office={office} onApply={(item) => navigate(`/function/${item.departmentId}/${item.positionId}`)} scrollExiting={scrollExiting} onNavigate={onNavigateFlag} />
   }
   if (route.page === 'function' && department && position) {
-    return <FunctionPage department={department} position={position} scrollExiting={scrollExiting} onNavigate={onNavigateFlag} />
+    return <FunctionPage
+      department={department}
+      position={position}
+      scrollExiting={scrollExiting}
+      onNavigate={onNavigateFlag}
+      onApply={() => {
+        const isFrontOffice = frontOffice.some((item) => item.id === position.departmentId)
+        const formUrl = isFrontOffice
+          ? 'https://docs.google.com/forms/d/e/1FAIpQLSdei5EuhKwusRdCZxB_4rL0rmxisKpT685Ai86HFPjKJzSe2g/viewform?usp=sharing&ouid=103535890334567311194'
+          : 'https://docs.google.com/forms/d/e/1FAIpQLSdL20h2mrVqXZqzfL9V5KxbwfsPpjlLw3d5HdEAVcVlHFvkEw/viewform?usp=header'
+        window.open(formUrl, '_blank', 'noopener,noreferrer')
+        navigate('/')
+      }}
+    />
   }
   return <NotFound onNavigate={onNavigateFlag} />
 }
