@@ -47,7 +47,7 @@ const currentPositions: DepartmentPositionList[] = [
   {
     departmentId: 'ogt',
     positions: [
-      'oGTe TL', 'oGTa TL',
+      'OGTe PS Team Leader', 'OGTa PS Team Leader',
       'oGTe Marketing Team Leader', 'oGTa Marketing Team Leader',
     ],
   },
@@ -108,8 +108,8 @@ const existingPositionIds: Record<string, string> = {
   'igt:B2B Team Leader (x3)': 'igt_b2b_team_leader',
   'igt:Matching Team Leader (x3)': 'igt_matching_team_leader',
   'ogt:Digital Campaign TL': 'ogt_digital_campaign_tl',
-  'ogt:oGTe TL': 'ogt_cr_tl_ogte',
-  'ogt:oGTa TL': 'ogt_cr_tl_ogta',
+  'ogt:OGTe PS Team Leader': 'ogt_cr_tl_ogte',
+  'ogt:OGTa PS Team Leader': 'ogt_cr_tl_ogta',
   'prim:Internal IR TL': 'prim_internal_ir_tl',
   'prim:External IR TL': 'prim_external_ir_tl',
   'prim:Media Presenter': 'prim_media_presenter',
@@ -339,12 +339,12 @@ const jobDescriptions: Record<string, string[]> = {
     'Create national campaigns.',
     'Look for partnership opportunities.',
   ],
-  'ogt:oGTe TL': [
+  'ogt:OGTe PS Team Leader': [
     'Look after the outgoing teaching opportunities.',
     'Maintain clear knowledge of customer relations and international relation procedures, and downscale that knowledge to all four members.',
     'Guide members according to their performance, assigning one to IR calls, one to opportunity finding, and two to the CR process.',
   ],
-  'ogt:oGTa TL': [
+  'ogt:OGTa PS Team Leader': [
     'Look after the outgoing talent opportunities.',
     'Maintain clear knowledge of customer relations and international relation procedures, and downscale that knowledge to all four members.',
     'Guide members according to their performance, assigning one to IR calls, one to opportunity finding, and two to the CR process.',

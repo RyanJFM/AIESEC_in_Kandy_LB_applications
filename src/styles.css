@@ -394,6 +394,11 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
 }
 .leader-photo-placeholder:has(img)::before { display: none; }
 .leader-photo-placeholder--fill img { object-fit: cover; }
+.leader-photo-placeholder--white {
+  border-color: #ded2bf;
+  background: #fff;
+}
+.leader-photo-placeholder--white img { background: #fff; }
 .leader-photo-placeholder::before { content: ''; position: absolute; inset: 7px; border: 1px dashed #bd9b69; }
 .leader-photo-placeholder > span { font-size: 1.8rem; opacity: .62; }
 .leader-photo-placeholder small { font-size: .66rem; letter-spacing: .04em; }
@@ -635,6 +640,12 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   object-fit: cover;
   background: #f8edda;
 }
+.lcvp-photo-placeholder--white {
+  border-color: #ded2bf;
+  background: #fff;
+  box-shadow: inset 0 0 0 5px #ffffffa8;
+}
+.lcvp-photo-placeholder--white img { background: #fff; }
 .lcvp-identity {
   grid-column: 2;
   grid-row: 1;
@@ -658,6 +669,13 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   color: #63492e;
   font: 500 clamp(.8rem, 1.2vw, 1rem)/1.3 Georgia, 'Times New Roman', serif;
   text-align: left;
+}
+.lcvp-quote {
+  max-width: 34ch;
+  margin: 5px 0 0;
+  color: #755633;
+  font: italic 500 clamp(.68rem, .86vw, .84rem)/1.4 Georgia, 'Times New Roman', serif;
+  overflow-wrap: anywhere;
 }
 .lcvp-team-structure-image {
   display: block;
@@ -943,6 +961,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   .department-detail .lcvp-identity { gap: 5px; padding-top: 5px; }
   .department-detail .lcvp-identity h2 { font-size: clamp(.85rem, 4.2vw, 1.15rem); }
   .department-detail .lcvp-name-placeholder { width: auto; padding: 0; font-size: clamp(.72rem, 3.2vw, .95rem); }
+  .department-detail .lcvp-quote { max-width: 30ch; margin-top: 3px; font-size: clamp(.66rem, 2.8vw, .78rem); line-height: 1.35; }
   .department-detail .scroll-role-side { padding: 12px 0 0; }
   .department-detail .scroll-role-list { gap: 8px; }
   .department-detail .scroll-position-row {

@@ -18,7 +18,7 @@ import dilshiniPhoto from '../media/member_images_new/Dilshini.webp'
 import dinujaPhoto from '../media/member_images_new/Dinuja.webp'
 import hansaniPhoto from '../media/member_images_new/Hansani.webp'
 import hindujjahPhoto from '../media/member_images_new/Hindujjah.webp'
-import imarahPhoto from '../media/member_images_new/Imarah.webp'
+import imarahPhoto from '../media/member_images_new/Imarah3.webp'
 import isuruPhoto from '../media/member_images_new/Isuru.webp'
 import kavishkaPhoto from '../media/member_images_new/Kavishka.webp'
 import lcpPhoto from '../media/member_images_new/LCP2.webp'
@@ -27,13 +27,13 @@ import ronethPhoto from '../media/member_images_new/Roneth.webp'
 import rusdiPhoto from '../media/member_images_new/Rusdi.webp'
 import ryanPhoto from '../media/member_images_new/Ryan.webp'
 import tanyaPhoto from '../media/member_images_new/Tanya.webp'
-import thaniyaPhoto from '../media/member_images_new/Thaniya.webp'
+import thaniyaPhoto from '../media/member_images_new/Thaniya3.webp'
 import bdTeamStructure from '../media/team_structure/BD.webp'
-import emTeamStructure from '../media/team_structure/EM.webp'
+import emTeamStructure from '../media/team_structure/EM2.webp'
 import fnlTeamStructure from '../media/team_structure/FnL.webp'
 import marketingTeamStructure from '../media/team_structure/Marketing.webp'
 import ogtB2cTeamStructure from '../media/team_structure/OGT B2B & B2C_new.webp'
-import ogtPsTeamStructure from '../media/team_structure/OGT PS.webp'
+import ogtPsTeamStructure from '../media/team_structure/OGT PS2.webp'
 import ogvPsTeamStructure from '../media/team_structure/OGV PS.webp'
 import prImTeamStructure from '../media/team_structure/PR&IM.webp'
 import tmTeamStructure from '../media/team_structure/TM.webp'
@@ -42,7 +42,7 @@ import igtMatchingIrTeamStructure from '../media/team_structure/iGT Matching&IR.
 import igvB2bTeamStructure from '../media/team_structure/iGV B2B.webp'
 import igvVdTeamStructure from '../media/team_structure/iGV VD.webp'
 import igvMatchingIrTeamStructure from '../media/team_structure/iGV matching&IR.webp'
-import ogvB2cB2bTeamStructure from '../media/team_structure/oGV B2C & B2B.webp'
+import ogvB2cB2bTeamStructure from '../media/team_structure/oGV B2B & B2C 2.webp'
 import { backOffice, frontOffice, type Department } from './departmentData'
 import { getDepartmentPositions, getPosition, type Position } from './positionData'
 
@@ -81,6 +81,23 @@ const leaderImages: Record<string, string> = {
   Tanya: tanyaPhoto,
   Thaniya: thaniyaPhoto,
 }
+const lcvpQuotes: Record<string, string> = {
+  Apurwa: 'Securing the sustainable growth.',
+  Kavishka: 'You don’t need to figure out a thousand steps ahead. You just need the courage to say YES to the next one.',
+  Thaniya: 'I hope you come with the courage to grow, the passion to empower, and the willingness to make a difference. Let’s make expansion more than growth; let’s make it a story of people, possibilities, and impact.',
+  Rusdi: 'Behind every powerful partnership, there’s a superhero making it happen. We are the BD Superheroes!',
+  Hansani: 'Create with purpose. Share the impact.',
+  Ryan: 'Good communication brings people together.',
+  Imarah: 'Every opportunity starts with a conversation.',
+  Dihan: 'Build connections that open new doors.',
+  Isuru: 'Make every experience meaningful.',
+  Roneth: 'Take the first step toward something bigger.',
+  Nethmi: 'Help someone take their next big step.',
+  Hindujjah: 'Turn potential into possibility.',
+  Dilshini: 'Strong connections create lasting impact.',
+  Dinuja: 'Find the opportunity in every conversation.',
+  Tanya: 'Use your voice to create opportunity.',
+}
 type Office = { id: string; label: string; leader: string; role: string; motto: string; flag: string; positionNames: string[] }
 const officeData: Record<string, Office[]> = {
   igv: [
@@ -98,7 +115,7 @@ const officeData: Record<string, Office[]> = {
   ],
   ogt: [
     { id: 'b2b-b2c', label: 'oGT B2B & B2C', leader: 'Dinuja', role: 'LCVP oGT B2B & B2C', motto: 'Forge the Pact', flag: purpleOfficeFlag, positionNames: ['oGTe Marketing Team Leader', 'oGTa Marketing Team Leader'] },
-    { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['oGTe TL', 'oGTa TL'] },
+    { id: 'ps', label: 'oGT PS', leader: 'Tanya', role: 'LCVP oGT PS', motto: 'Carry the Word', flag: goldOfficeFlag, positionNames: ['OGTe PS Team Leader', 'OGTa PS Team Leader'] },
   ],
 }
 const letterArtwork = [frontOfLetterArtwork, secondFrontOfLetterArtwork, openedLetterArtwork]
@@ -393,12 +410,13 @@ function ScrollCanvas({ className = '', children, isExiting = false, layout = 's
       <div className={`scroll-content${isSplit ? ' scroll-content--split' : ''}${hasContent && layout === 'full' ? ' scroll-content--full' : ''}${isOpen ? ' scroll-content--visible' : ''}`} aria-hidden={!isOpen || !hasContent}>
         {isSplit ? <>
           <section className="scroll-lcvp-side" aria-label="LCVP profile">
-            <div className="lcvp-photo-placeholder" aria-label={`${lcvpName} portrait`}>
+            <div className={`lcvp-photo-placeholder${lcvpName === 'Imarah' || lcvpName === 'Thaniya' ? ' lcvp-photo-placeholder--white' : ''}`} aria-label={`${lcvpName} portrait`}>
               {leaderImages[lcvpName] && <img src={leaderImages[lcvpName]} alt={lcvpName} />}
             </div>
             <div className="lcvp-identity">
               <h2>Meet the LCVP</h2>
               <p className="lcvp-name-placeholder">{lcvpName}</p>
+              {lcvpQuotes[lcvpName] && <blockquote className="lcvp-quote">{lcvpQuotes[lcvpName]}</blockquote>}
             </div>
             {teamStructureImage && <img className="lcvp-team-structure-image" src={teamStructureImage} alt="Team structure" loading="lazy" decoding="async" />}
           </section>
@@ -481,7 +499,7 @@ const backOfficeLeaders: LeaderProfile[] = [
 function LeaderCard({ leader, index, featured = false }: { leader: LeaderProfile; index: number; featured?: boolean }) {
   return (
     <article className={`leader-card${featured ? ' leader-card--featured' : ''}`} style={{ '--card-index': index } as CSSProperties}>
-      <div className={`leader-photo-placeholder${leader.name === 'Hindujjah' || leader.name === 'Thaniya' ? ' leader-photo-placeholder--fill' : ''}`} aria-label={`${leader.name} portrait`}>
+      <div className={`leader-photo-placeholder${leader.name === 'Hindujjah' || leader.name === 'Thaniya' ? ' leader-photo-placeholder--fill' : ''}${leader.name === 'Imarah' || leader.name === 'Thaniya' ? ' leader-photo-placeholder--white' : ''}`} aria-label={`${leader.name} portrait`}>
         {leader.image ? <img src={leader.image} alt={leader.name} /> : <><span aria-hidden="true">✦</span><small>Portrait coming soon</small></>}
       </div>
       <div className="leader-card-caption">
