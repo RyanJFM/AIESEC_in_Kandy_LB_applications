@@ -15,6 +15,8 @@
 * { box-sizing: border-box; }
 html { min-width: 320px; min-height: 100%; background: #21140f; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
+body:has(.landing) { height: 100svh; min-height: 0; overflow: hidden; }
+#root:has(.landing) { height: 100%; }
 button { font: inherit; }
 button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
 
@@ -880,8 +882,14 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   .function-scroll-layout { width: min(100%, 560px); }
   .function-position-title { width: min(100%, 900px); margin: 8px auto 18px; padding: 0 12px; }
   .function-scroll-layout .function-scroll {
-    width: min(100%, 560px);
-    margin-bottom: 20px;
+    position: fixed;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    width: min(calc(100vw - 16px), 560px);
+    height: min(62svh, 420px);
+    margin: 0;
+    transform: translate(-50%, -50%);
     border: 42px solid transparent;
     border-image-source: none;
     border-image-slice: 190 225 190 225 fill;
@@ -889,6 +897,7 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
     border-image-repeat: stretch;
   }
   .function-scroll-layout .function-scroll.scroll-stage--open { border-image-source: url('../media/background/scroll.webp'); }
+  .function-scroll-layout .function-scroll.scroll-stage--rolling-away { transform: translate(-50%, -50%) rotate(35deg); }
   .function-scroll-layout .function-scroll .scroll-artwork {
     position: absolute;
     z-index: 2;
@@ -900,10 +909,22 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
     pointer-events: none;
   }
   .function-scroll-layout .function-scroll.scroll-stage--open .scroll-artwork { display: none; }
-  .function-scroll-layout .function-scroll .scroll-content--full { position: relative; inset: auto; }
-  .function-role-content { min-height: clamp(330px, 98vw, 470px); gap: 12px; padding: 10px; }
+  .function-scroll-layout .function-scroll .scroll-content--full {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .function-role-content { height: 100%; min-height: 0; gap: 10px; padding: 10px; }
   .function-role-content h2 { font-size: clamp(.9rem, 4vw, 1.2rem); }
-  .function-jd-placeholder { min-height: 120px; gap: 11px; padding: 12px; }
+  .function-jd-placeholder { min-height: 0; gap: 11px; padding: 12px; overflow: hidden; }
+  .function-jd-placeholder ul {
+    min-height: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .function-jd-placeholder ul::-webkit-scrollbar { display: none; }
   .function-jd-placeholder p { font-size: .8rem; }
   .function-apply-button { min-height: 40px; min-width: 116px; }
   .department-detail .department-scroll {
