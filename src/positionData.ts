@@ -713,8 +713,8 @@ function toSlug(value: string): string {
 
 function getPositionLabel(sourceName: string, departmentId: string): { name: string; listingSuffix?: string } {
   const roleTitleOverrides: Record<string, string> = {
-    'ogt:oGTe Marketing Team Leader': 'oGTe TL',
-    'ogt:oGTa Marketing Team Leader': 'oGTa TL',
+    'ogt:oGTe Marketing Team Leader': 'OGTe Campaign TL',
+    'ogt:oGTa Marketing Team Leader': 'OGTa Campaign TL',
   }
 
   const countMatch = sourceName.match(/^(.*)\s+\(x(\d+)(?: total)?\)$/i)
