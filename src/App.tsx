@@ -37,7 +37,7 @@ import ogtPsTeamStructure from '../media/team_structure/OGT PS2.webp'
 import ogvPsTeamStructure from '../media/team_structure/OGV PS.webp'
 import prImTeamStructure from '../media/team_structure/PR&IM.webp'
 import tmTeamStructure from '../media/team_structure/TM.webp'
-import igtB2bVdTeamStructure from '../media/team_structure/iGT B2B&VD.webp'
+import igtB2bVdTeamStructure from '../media/team_structure/IGT B2B&VD 3.webp'
 import igtMatchingIrTeamStructure from '../media/team_structure/iGT Matching&IR.webp'
 import igvB2bTeamStructure from '../media/team_structure/iGV B2B.webp'
 import igvVdTeamStructure from '../media/team_structure/iGV VD.webp'
@@ -110,7 +110,7 @@ const officeData: Record<string, Office[]> = {
     { id: 'ps', label: 'oGV PS', leader: 'Nethmi', role: 'LCVP oGV PS', motto: 'Carry the Banner', flag: goldOfficeFlag, positionNames: ['PS Manager', 'CXP Team Leader (x2)', 'IR Team Leader (x2)'] },
   ],
   igt: [
-    { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hindujjah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Manager', 'B2B Team Leader (x3)'] },
+    { id: 'b2b-vd', label: 'iGT B2B & VD', leader: 'Hindujjah', role: 'LCVP iGT B2B & VD', motto: 'Shape New Frontiers', flag: purpleOfficeFlag, positionNames: ['B2B Manager', 'VD Team Leader', 'B2B Team Leader (x3)'] },
     { id: 'mir', label: 'iGT M & IR', leader: 'Dilshini', role: 'LCVP iGT M & IR', motto: 'Bridge New Worlds', flag: goldOfficeFlag, positionNames: ['Matching Manager', 'Matching Team Leader (x3)', 'IR Manager', 'IR Team Leader (x2)'] },
   ],
   ogt: [
@@ -587,7 +587,7 @@ function DepartmentPage({ department, onApply, scrollExiting, onNavigate }: {
               <article className="scroll-position-row" key={position.positionId}>
                 <h2>{position.name}{position.listingSuffix && <span className="scroll-position-count">{position.listingSuffix}</span>}</h2>
                 <button className="scroll-position-apply" type="button" data-position-id={position.positionId} onClick={() => onApply(position)}>
-                  Apply <span aria-hidden="true">›</span>
+                  Apply
                 </button>
               </article>
             ))}
@@ -606,7 +606,7 @@ function OfficePage({ department, office, onApply, scrollExiting, onNavigate }: 
       <header className="department-detail-heading"><p className="eyebrow">{office.role} · LEADERSHIP BODY 27.28</p><h1>{office.label} roles</h1></header>
       <ScrollCanvas className="department-scroll" isExiting={scrollExiting} lcvpName={office.leader} teamStructureImage={teamStructureImages[`${department.id}:${office.id}`]}>
         <section className="scroll-role-list" aria-label={`${office.label} positions`}>
-          {positions.map((position) => <article className="scroll-position-row" key={position.positionId}><h2>{position.name}{position.listingSuffix && <span className="scroll-position-count">{position.listingSuffix}</span>}</h2><button className="scroll-position-apply" type="button" onClick={() => onApply(position)}>Apply <span aria-hidden="true">›</span></button></article>)}
+          {positions.map((position) => <article className="scroll-position-row" key={position.positionId}><h2>{position.name}{position.listingSuffix && <span className="scroll-position-count">{position.listingSuffix}</span>}</h2><button className="scroll-position-apply" type="button" onClick={() => onApply(position)}>Apply</button></article>)}
         </section>
       </ScrollCanvas>
     </div>

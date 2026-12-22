@@ -40,7 +40,7 @@ const currentPositions: DepartmentPositionList[] = [
   {
     departmentId: 'igt',
     positions: [
-      'B2B Manager', 'B2B Team Leader (x3)', 'VD Manager', 'Matching Manager',
+      'B2B Manager', 'B2B Team Leader (x3)', 'VD Team Leader', 'Matching Manager',
       'Matching Team Leader (x3)', 'IR Manager', 'IR Team Leader (x2)',
     ],
   },
@@ -104,7 +104,7 @@ const existingPositionIds: Record<string, string> = {
   'igt:B2B Manager': 'igt_b2b_manager',
   'igt:Matching Manager': 'igt_matching_manager',
   'igt:IR Manager': 'igt_ir_manager',
-  'igt:VD Manager': 'igt_vd_specialist',
+  'igt:VD Team Leader': 'igt_vd_specialist',
   'igt:B2B Team Leader (x3)': 'igt_b2b_team_leader',
   'igt:Matching Team Leader (x3)': 'igt_matching_team_leader',
   'ogt:Digital Campaign TL': 'ogt_digital_campaign_tl',
@@ -358,7 +358,7 @@ const jobDescriptions: Record<string, string[]> = {
     'Organize meetings, tracking systems, and upskilling sessions.',
     'Keep in touch with existing B2B partners.',
   ],
-  'igt:VD Manager': [
+  'igt:VD Team Leader': [
     'Lead EP Buddies across all phases.',
     'Assign buddies, design onboarding, and track satisfaction and feedback.',
     'Train buddies in communication, cultural sensitivity, and emergency handling.',

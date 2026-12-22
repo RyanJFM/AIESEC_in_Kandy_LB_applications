@@ -741,7 +741,6 @@ button:focus-visible { outline: 3px solid #ffe5aa; outline-offset: 4px; }
   cursor: pointer;
 }
 .scroll-position-apply:hover { filter: brightness(1.04); }
-.scroll-position-apply span { font-size: 1.1rem; }
 
 /* Individual blank function scroll pages */
 .function-page {
